@@ -3,13 +3,18 @@
 <h1 align="center"><img src="docs/images/duoear.png" width="52" align="absmiddle" alt=""> DuoEar</h1>
 
 <p align="center">
-  <strong>一副耳机，左耳听 Mac，右耳听 iPhone。</strong><br>
-  只用 Mac 也行。给两个应用分别选左耳、右耳或双耳，音量各自调。<br>
-  耳机只连 Mac。加入 iPhone 时需全程接 USB 数据线，手机无需装 App。
+  <strong>一副耳机，两路声音。</strong><br>
+  想认真听的留在双耳，想顺便关注的放在一边。每一路都能单独调音量。<br>
+  可选两个 Mac 应用，也能左耳听 Mac、右耳听 iPhone（需 USB 数据线）。
 </p>
 
 <p align="center">
-  <a href="https://xilaiwang.github.io/DuoEar/#listen"><img src="docs/images/listen-zh.svg" width="130" alt="戴耳机试听"></a>
+  <strong><a href="https://xilaiwang.github.io/DuoEar/#auto">12 秒对照试听 · 两位解说</a></strong>　·　<a href="https://xilaiwang.github.io/DuoEar/#daily">网课与手机短视频</a><br>
+  戴好耳机，调低音量。打开网页后点「12 秒对照」或「开始试听」，无需安装。
+</p>
+
+<p align="center">
+  <a href="https://xilaiwang.github.io/DuoEar/#listen"><img src="docs/images/listen-zh.svg" width="130" alt="戴耳机试听风铃与海浪"></a>
   <a href="https://xilaiwang.github.io/DuoEar/#download"><img src="docs/images/download-zh.svg" width="154" alt="检查适配与下载"></a><br>
   Apple 芯片 · macOS 26.0 起 · 立体声蓝牙耳机<br>
   免费 · 1.6 MB · Beta 已通过 Apple 公证
@@ -17,20 +22,20 @@
 
 ## 两场比赛，哪场舍得静音？
 
-把篮球解说调小，左耳里还是混着两场的声音。用 DuoEar，足球比赛照常听双耳，篮球只在右耳轻声播。听到场上有动静，再切过去看。
+篮球进攻只剩八秒，足球这边偏偏打起了反击。就算调低篮球音量，左耳里还是混着两位解说。用 DuoEar 让左耳只听足球，右耳多留一点篮球声。听到关键一球，再切过去看。
+
+**[手动对比两位解说的声音](https://xilaiwang.github.io/DuoEar/#commentary)** · 先听左耳里的两位解说，再点「DuoEar」。篮球解说去了哪边？
 
 <p align="center">
   <a href="https://xilaiwang.github.io/DuoEar/#matches"><img src="docs/images/compare-zh.png" width="720" alt="试听两场比赛。默认双耳都听到足球和篮球。切换到 DuoEar 后，足球留在双耳，篮球只在右耳。"></a><br>
-  <strong><a href="https://xilaiwang.github.io/DuoEar/#matches">试听两场比赛</a></strong> · 调低音量，先听混播，再点 DuoEar。听听左耳的运球声去了哪里。
+  <strong><a href="https://xilaiwang.github.io/DuoEar/#matches">换成哨声和运球声试听</a></strong> · 足球哨声留在双耳，篮球运球声只在右耳。
 </p>
 
-[换成两场解说试听](https://xilaiwang.github.io/DuoEar/#commentary) · 两位虚拟解说员同时播报，注意哪一边少了一个声音。
-
-Mac 本来就能同时播放多个应用。如果混在一起听就够了，直接用 Mac 就好。戴一只耳机听手机、电脑开外放也行。在图书馆或高铁上，DuoEar 可以让两路都进耳机，不用让旁人一起听。
+只想把两路混在一起听，Mac 本来就能做到。戴一只耳机听手机、让电脑外放也行。可在图书馆或高铁上，你可能更想把两路声音都留在耳机里。
 
 ## 你想怎么听？
 
-点场景进入网页，戴好耳机再开始。试试按住「默认混播」听原来的效果，松手回到 DuoEar。网页只播放示例音，不读取你的声音。
+网页只播放示例音（含原创合成人声），不读取设备音频。切到 DuoEar 后，按住「默认混播」对比，松手回到刚才的接法。
 
 | 遇到的情况 | 用 DuoEar 怎么接 |
 | --- | --- |
@@ -43,9 +48,12 @@ Mac 本来就能同时播放多个应用。如果混在一起听就够了，直�
 
 ## 在 Mac 上怎么接？
 
-整副蓝牙耳机配对一次就够了。**两路 Mac 音源**需要能单独选中的两个应用，同一浏览器的标签页无法拆开。**加入 iPhone** 时，用 USB 数据线连接 Mac，并在「音频 MIDI 设置」启用手机音频。
+耳机只连 Mac。先调低音量，暂停私密内容。
 
-从音源卡拖线到左耳、右耳或两边。双耳保留立体声，接单耳会把这一路的左右声道合在一起。
+- **两场比赛。** 用两个能单独选中的 Mac 应用播放比赛，同一浏览器的标签页无法拆开。在「完整」模式选足球应用，再点「添加应用」选篮球。足球连左右两耳，篮球只连右耳，单独调低篮球音量。
+- **网课与短视频。** iPhone 全程用 USB 数据线连 Mac，无需装 App。在「音频 MIDI 设置」启用手机音频。在「简洁」模式把 Mac 接到左耳、iPhone 接到右耳。
+
+从音源卡内侧拖线到耳朵，核对「将采集」后开始播放。接双耳保留立体声，只接一耳会合并该路的左右声道。[看图一步步接线](docs/USAGE.md)
 
 <p align="center">
   <a href="https://xilaiwang.github.io/DuoEar/#listen"><img src="docs/images/routing.gif" width="520" alt="DuoEar 接线演示，设备和指针操作为模拟。点击打开网页试听。"></a><br>

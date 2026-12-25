@@ -3,13 +3,18 @@
 <h1 align="center"><img src="docs/images/duoear.png" width="52" align="absmiddle" alt=""> DuoEar</h1>
 
 <p align="center">
-  <strong>One pair of headphones. Mac on the left, iPhone on the right.</strong><br>
-  Mac only? Choose an ear and volume for each app, or keep an app in stereo.<br>
-  Headphones connect to the Mac. Keep your iPhone plugged in via USB for phone audio.
+  <strong>One pair of headphones. Two audio sources.</strong><br>
+  Keep the main event in stereo and follow the other in just one ear. Adjust each volume separately.<br>
+  Use two Mac apps, or listen to your Mac on the left and a USB-connected iPhone on the right.
 </p>
 
 <p align="center">
-  <a href="https://xilaiwang.github.io/DuoEar/en.html#listen"><img src="docs/images/listen-en.svg" width="124" alt="Try the audio demo"></a>
+  <strong><a href="https://xilaiwang.github.io/DuoEar/en.html#auto">Two commentators · 12s demo</a></strong> · <a href="https://xilaiwang.github.io/DuoEar/en.html#daily">A lecture and a phone clip</a><br>
+  Put on headphones, turn down the volume and select <strong>12s demo</strong> or <strong>Play demo</strong>. No installation needed.
+</p>
+
+<p align="center">
+  <a href="https://xilaiwang.github.io/DuoEar/en.html#listen"><img src="docs/images/listen-en.svg" width="124" alt="Try chimes and waves on headphones"></a>
   <a href="https://xilaiwang.github.io/DuoEar/en.html#download"><img src="docs/images/download-en.svg" width="168" alt="Check Mac compatibility and download"></a><br>
   Apple silicon · macOS 26.0+ · Stereo Bluetooth headphones<br>
   Free · 1.6 MB · Notarized by Apple · App in Chinese
@@ -17,20 +22,20 @@
 
 ## Two games. Which one do you mute?
 
-Turn down the basketball game and you still hear both commentators in both ears. With DuoEar, keep the soccer match in stereo and the basketball game low in your right ear. Look over when the crowd reacts.
+Eight seconds on the shot clock. Your soccer team breaks away. Turn down the basketball and both voices still compete in your left ear. Move basketball to the right ear only. Now you can follow the soccer commentary and glance over when you hear the shot go in.
+
+**[Compare the two voices yourself](https://xilaiwang.github.io/DuoEar/en.html#commentary)** · Listen for both voices in your left ear. Select **DuoEar**. Where did the basketball commentator go?
 
 <p align="center">
   <a href="https://xilaiwang.github.io/DuoEar/en.html#matches"><img src="docs/images/compare-en.png" width="720" alt="Try two matches. Both games start in both ears. With DuoEar, soccer stays in both ears and basketball moves to the right ear only."></a><br>
-  <strong><a href="https://xilaiwang.github.io/DuoEar/en.html#matches">Try two matches</a></strong> · Lower the volume, start the demo and select DuoEar. Listen for the dribbles to leave your left ear.
+  <strong><a href="https://xilaiwang.github.io/DuoEar/en.html#matches">Try whistles and dribbles</a></strong> · The whistle stays in both ears. The dribbles move to the right.
 </p>
 
-[Try two commentators](https://xilaiwang.github.io/DuoEar/en.html#commentary) · Two synthetic voices call different games. Listen for one voice to move to a single ear.
-
-If you like hearing both apps mixed together, your Mac already does that. One earbud for your phone and the Mac speakers for everything else works too. In a library or on a train, DuoEar keeps both sources in your headphones without making others listen.
+Your Mac can already mix two apps. You could also listen to your phone in one earbud and use the Mac speakers. In a library or on a train, DuoEar keeps both sources in your headphones so others can enjoy the quiet.
 
 ## What would you like to hear?
 
-Pick a scene, put on headphones and start playback. In DuoEar mode, hold **Default mix** to compare and release to go back. The demo uses sample sounds and never captures your audio.
+The web demo plays samples, including original synthetic voices. It never captures device audio. In DuoEar mode, hold **Default mix** to compare and release to hear your setup again.
 
 | When you want to… | Try this setup |
 | --- | --- |
@@ -43,9 +48,12 @@ Pick a scene, put on headphones and start playback. In DuoEar mode, hold **Defau
 
 ## How do I connect my sources?
 
-Pair the headset once with your Mac. For **two Mac apps**, choose two apps you can select separately. Tabs in one browser share a source. To **add an iPhone**, keep it connected to your Mac with a USB data cable and enable the phone in Audio MIDI Setup.
+Pair your headphones with the Mac. Lower the volume and pause private audio.
 
-Drag a cable from a source to either ear or both. Connecting both ears keeps stereo. A single ear gets the two channels combined.
+- **Two commentators.** Play each game in a separate Mac app. Tabs in one browser share a source. In **完整** (Full) mode, choose the soccer app and click **添加应用** (Add app) for basketball. Connect soccer to both ears and basketball to the right only. Turn basketball down.
+- **A lecture and a clip.** Keep your iPhone connected to the Mac by USB data cable. No phone app needed. Enable the phone in Audio MIDI Setup. In **简洁** (Simple) mode, connect your Mac to the left ear and your phone to the right.
+
+Drag from the inner edge of a source card to an ear. Check **将采集** (Planned capture) before starting. Both ears preserve stereo. One ear gets both channels combined. [Follow the illustrated steps](docs/USAGE.en.md)
 
 <p align="center">
   <a href="https://xilaiwang.github.io/DuoEar/en.html#listen"><img src="docs/images/routing.gif" width="520" alt="DuoEar with simulated devices and pointer movements. Tap to open the web demo."></a><br>

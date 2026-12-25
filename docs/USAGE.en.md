@@ -4,12 +4,22 @@
 
 ## Hear the difference first
 
-1. Put on stereo headphones, turn down the volume and open the [audio demo](https://xilaiwang.github.io/DuoEar/en.html#listen). Start playback. You’ll hear chimes and waves together in both ears.
-2. Select **DuoEar**. Listen for chimes on the left and waves on the right. Hold **Default mix** to compare, then release to return to DuoEar. A quick tap switches modes. With focus on the demo itself, hold the space bar to compare.
-3. Open [Two matches](https://xilaiwang.github.io/DuoEar/en.html#matches), start playback and select **DuoEar**. The dribbles leave your left ear but stay on the right. The whistle stays in both ears. Switching modes keeps the same clips and volume settings.
+Put on stereo headphones and turn down the volume. Open the [two commentators demo](https://xilaiwang.github.io/DuoEar/en.html#auto) and choose **12s demo**. Follow the soccer attack. Can you tell when the basketball shot goes in?
+
+| Time | What to listen for |
+| --- | --- |
+| 0–4 seconds | Both voices are in both ears. Focus on your left ear. |
+| 4–8 seconds | The demo switches to DuoEar. Only soccer remains on the left, with both games still on the right. |
+| 8–12 seconds | Hold **Default mix** to compare. Release to go back to the split. |
+
+If you let it run, playback stops at 12 seconds with the split still on screen. Both modes use the same clips and volume settings. The sports commentary and lecture examples use original synthetic voices to show where each sound goes. Following two conversations at once may still take effort.
+
+**Prefer to switch manually?** Open any scene below, choose **Play demo**, then select **DuoEar**. Tap **Default mix** to switch back or hold it for a quick comparison. With focus on the demo itself, you can hold the space bar. [Start with chimes and waves](https://xilaiwang.github.io/DuoEar/en.html#listen) for a simple left and right test.
 
 | Choose a scene | DuoEar preset · Left ear | Right ear |
 | --- | --- | --- |
+| [Two commentators](https://xilaiwang.github.io/DuoEar/en.html#commentary) | Soccer commentary | Soccer and basketball commentary |
+| [Lecture and phone clip](https://xilaiwang.github.io/DuoEar/en.html#daily) | A lecture on your Mac | A clip a friend sent to your phone |
 | [Chimes and waves](https://xilaiwang.github.io/DuoEar/en.html#compare) | Wind chimes | Waves |
 | [Class and clip](https://xilaiwang.github.io/DuoEar/en.html#class) | Chalk on a board | Birdsong |
 | [Game and stream](https://xilaiwang.github.io/DuoEar/en.html#gaming) | Footsteps and cheers | Footsteps |
@@ -17,21 +27,20 @@
 | [Share a pair](https://xilaiwang.github.io/DuoEar/en.html#sharing) | Train | Crackling fire |
 | [Focus](https://xilaiwang.github.io/DuoEar/en.html#focus) | Rain | Rain and a message alert |
 
-[Try two commentators](https://xilaiwang.github.io/DuoEar/en.html#commentary) to compare two synthetic voices. The demo shows where each voice goes. Following both games at once may still take effort.
-
 **Can’t hear a difference?** Make sure both sources are unmuted and above zero. Sending everything to both ears sounds the same as the default mix. If you’ve changed the connections, select **Restore preset**. You can also [check your left and right channels](https://xilaiwang.github.io/DuoEar/en.html#check).
 
-**Try your own mix.** In DuoEar mode, tap a source card and an ear to connect them. Tap the same pair again to disconnect. On a phone, swipe vertically to scroll or across a cable horizontally to cut it. On a computer, drag a cable or use Tab and Enter to select cards. Press Esc to stop. Playback also stops when the tab is hidden or after 60 seconds.
+**Try your own mix.** In DuoEar mode, tap a source card and an ear to connect them. Tap the same pair again to disconnect. On a phone, swipe vertically to scroll or across a cable horizontally to cut it. On a computer, drag a cable or use Tab and Enter to select cards. Press Esc to stop. Playback also stops when the tab is hidden or after 60 seconds of manual listening.
 
-**Share a scene.** Select **Share scene** to send a link to the same example. Opening it won’t start playback. On your phone, you can also copy the [download page link](https://xilaiwang.github.io/DuoEar/en.html#download) to open on your Mac.
+**Share a scene.** Use the share icon to copy or share a link to the same example. It won’t autoplay or carry over your volume or mute settings. On your phone, you can also copy the [download page link](https://xilaiwang.github.io/DuoEar/en.html#download) to open on your Mac.
 
 The demo uses sample sounds and never captures device audio. It can’t test latency or hardware compatibility. You can also try the [silent walkthrough in Chinese](https://xilaiwang.github.io/DuoEar/demo.html). Web presets can reconnect samples. The Mac app leaves disconnected sources out of presets, so check **将采集** (Planned capture) before starting.
 
 ## Use your own audio
 
-Your Mac can already mix two apps in one headset. Using one earbud for your phone and your Mac speakers for everything else also works, though people nearby hear the speakers too. Use DuoEar when you want both sources in your headphones and control over where each one goes.
+Pair your stereo Bluetooth headphones with your Mac. Two Mac apps work without a phone. To add an iPhone, leave it connected to the Mac with a USB data cable. No phone app or Bluetooth multipoint required. The app interface is in Chinese. The steps below use the same labels as the app.
 
-Pair your stereo Bluetooth headphones with your Mac. The Mac handles both ears. Two Mac apps work without a phone. To add an iPhone, leave it connected to the Mac with a USB data cable. No phone app or Bluetooth multipoint required. The app interface is in Chinese. The steps below use the same labels as the app.
+- **Two commentators.** Choose two separate Mac apps. Send the main game to both ears and the other game to your right ear only. Two tabs in the same browser share a source.
+- **Lecture and phone clip.** Connect your Mac to the left ear and your iPhone to the right. Start routing, then play the ten-second clip your friend sent you. When it ends, your connections stay in place. To hear the lecture in both ears again, drag one more cable from your Mac to the right ear.
 
 ## Check your setup
 
@@ -76,7 +85,7 @@ Pause private audio, turn the volume down and select your stereo Bluetooth headp
 3. Click **将采集** (Planned capture). Check that only the two apps appear. If you see **另含微信**, WeChat is included too. Pause WeChat and choose **设置 → 微信 → 直连双耳** to let it play directly.
 4. Click **开始播放** (Start) and grant system audio recording permission when prompted. Mac-only routing needs no microphone permission. Pause the first app to check that only the right ear plays, then reverse the test.
 
-**Keep the main match in stereo.** Drag one more cable from the app playing on the left to the right ear. Leave the second app on the right only and turn it down. Pause the second app. You should still hear the first in both ears. For any source sent to a single ear, DuoEar combines its two channels.
+**Add a third cable for two commentators.** Use soccer and basketball apps in the steps above. Start with soccer on the left and basketball on the right. Drag one more cable from soccer to the right ear. Turn down basketball and leave it on the right only. Pause basketball. Both ears should still get soccer. Resume basketball and pause soccer. Only the right ear should play. For any source sent to a single ear, DuoEar combines its two channels.
 
 The Focus example needs a separately selectable app that plays its own alerts. System notifications may play through a different route. Desktop WeChat bypasses DuoEar in direct mode.
 
