@@ -4,36 +4,53 @@
 
 <p align="center">
   <strong>One pair of headphones. Mac on the left, iPhone on the right.</strong><br>
-  Two Mac apps? Keep one in stereo and the other low in your right ear.
+  Mac only? Choose an ear and volume for each app, or keep an app in stereo.<br>
+  Headphones connect to the Mac. Keep your iPhone plugged in via USB for phone audio.
 </p>
 
 <p align="center">
   <a href="https://xilaiwang.github.io/DuoEar/en.html#listen"><img src="docs/images/listen-en.svg" width="124" alt="Try the audio demo"></a>
-  <a href="https://xilaiwang.github.io/DuoEar/en.html#download"><img src="docs/images/download-en.svg" width="168" alt="Check Mac compatibility and download"></a>
+  <a href="https://xilaiwang.github.io/DuoEar/en.html#download"><img src="docs/images/download-en.svg" width="168" alt="Check Mac compatibility and download"></a><br>
+  Apple silicon · macOS 26.0+ · Stereo Bluetooth headphones<br>
+  Free · 1.6 MB · Notarized by Apple · App in Chinese
 </p>
+
+## Two games. Which one do you mute?
+
+Turn down the basketball game and you still hear both commentators in both ears. With DuoEar, keep the soccer match in stereo and the basketball game low in your right ear. Look over when the crowd reacts.
 
 <p align="center">
-  Turn the volume down. Tap the animation to hear chimes and waves.<br>
-  <a href="https://xilaiwang.github.io/DuoEar/en.html#listen"><img src="docs/images/routing.gif" width="520" alt="DuoEar interface with simulated devices and pointer movements. Tap to try the audio demo."></a>
+  <a href="https://xilaiwang.github.io/DuoEar/en.html#matches"><img src="docs/images/compare-en.png" width="720" alt="Try two matches. Both games start in both ears. With DuoEar, soccer stays in both ears and basketball moves to the right ear only."></a><br>
+  <strong><a href="https://xilaiwang.github.io/DuoEar/en.html#matches">Try two matches</a></strong> · Lower the volume, start the demo and select DuoEar. Listen for the dribbles to leave your left ear.
 </p>
 
-## My Mac plays both apps. Why use DuoEar?
+[Try two commentators](https://xilaiwang.github.io/DuoEar/en.html#commentary) · Two synthetic voices call different games. Listen for one voice to move to a single ear.
 
-If you’re happy hearing music and video mixed together, **your Mac already does the job**. You can also use one earbud for your phone and play your Mac through its speakers, though anyone nearby will hear them too.
+If you like hearing both apps mixed together, your Mac already does that. One earbud for your phone and the Mac speakers for everything else works too. In a library or on a train, DuoEar keeps both sources in your headphones without making others listen.
 
-Following two matches? Turning one down still leaves its commentary in both ears. DuoEar lets you **send each match to the left, right or both ears and set its volume separately**. Choose both ears to keep stereo. For one ear, DuoEar combines the two channels.
+## What would you like to hear?
 
-**Pair your Bluetooth headphones with your Mac.** The Mac handles both ears. Two Mac apps work without a phone. To add an iPhone, connect it to the Mac with a **USB data cable**, enable USB audio and leave it plugged in. No iPhone app or Bluetooth multipoint required.
+Pick a scene, put on headphones and start playback. In DuoEar mode, hold **Default mix** to compare and release to go back. The demo uses sample sounds and never captures your audio.
 
-## Five ways to try it
+| When you want to… | Try this setup |
+| --- | --- |
+| [Check a clip on your phone during a lecture](https://xilaiwang.github.io/DuoEar/en.html#class) | Keep the lecture on the left and the clip on the right. |
+| [Follow a stream without losing track of footsteps in a game](https://xilaiwang.github.io/DuoEar/en.html#gaming) | Keep the game in stereo and the stream quiet on the left. USB and Bluetooth can add latency. |
+| [Share one pair on a train](https://xilaiwang.github.io/DuoEar/en.html#sharing) | Take one earbud each. Hear a movie on the left and a podcast on the right. Pause other players first. Some apps can play directly. |
+| [Listen to rain without missing messages](https://xilaiwang.github.io/DuoEar/en.html#focus) | Rain in both ears and a chat app’s alerts on the right. System notifications may bypass the app. |
 
-[Compare Standard playback with DuoEar](https://xilaiwang.github.io/DuoEar/en.html#listen). The demo generates sample sounds in your browser. It needs no installation and never captures your audio.
+[Compare chimes and waves](https://xilaiwang.github.io/DuoEar/en.html#compare) · [Check left and right](https://xilaiwang.github.io/DuoEar/en.html#check) · [Illustrated setup](docs/USAGE.en.md)
 
-- **Lecture and video** · In the library, keep the lecture on your Mac in your left ear. Play a clip from your iPhone in your right.
-- **Game and livestream** · Keep your iPhone game in stereo so you can tell where footsteps are coming from. Send quiet commentary from your Mac to your left ear. USB and Bluetooth can add latency.
-- **Two matches** · Keep the main match in stereo and the other low in your right ear. Glance over when the action picks up. Choose two separate Mac apps. Tabs in one browser share a source.
-- **Share a pair** · On a train, take one earbud for your movie and give the other to a friend for their podcast. Pause other players first. Some apps can play directly.
-- **Focus time** · Hear rain in both ears and a quiet message alert on the right. Choose a chat app that plays its own alerts and appears as a separate source. System notifications may bypass it.
+## How do I connect my sources?
+
+Pair the headset once with your Mac. For **two Mac apps**, choose two apps you can select separately. Tabs in one browser share a source. To **add an iPhone**, keep it connected to your Mac with a USB data cable and enable the phone in Audio MIDI Setup.
+
+Drag a cable from a source to either ear or both. Connecting both ears keeps stereo. A single ear gets the two channels combined.
+
+<p align="center">
+  <a href="https://xilaiwang.github.io/DuoEar/en.html#listen"><img src="docs/images/routing.gif" width="520" alt="DuoEar with simulated devices and pointer movements. Tap to open the web demo."></a><br>
+  App preview with simulated devices and pointer movements. Tap the animation to try the web demo.
+</p>
 
 ## Download for Mac
 

@@ -4,24 +4,28 @@
 
 ## Hear the difference first
 
-1. Put on stereo headphones, lower the volume and open the [audio demo](https://xilaiwang.github.io/DuoEar/en.html#listen). Press **Play demo**. You’ll hear chimes on the left and waves on the right.
-2. Choose **Standard** and **Both** to hear both sounds in both ears, or listen to one source at a time. Switch back to **DuoEar** to choose left, right or both for each source. If both modes send everything to both ears, they sound the same.
-3. Try **Two matches**. Compare the ordinary mix with a whistle in both ears and quieter basketball dribbles on the right. Listen for the change in your left ear.
+1. Put on stereo headphones, turn down the volume and open the [audio demo](https://xilaiwang.github.io/DuoEar/en.html#listen). Start playback. You’ll hear chimes and waves together in both ears.
+2. Select **DuoEar**. Listen for chimes on the left and waves on the right. Hold **Default mix** to compare, then release to return to DuoEar. A quick tap switches modes. With focus on the demo itself, hold the space bar to compare.
+3. Open [Two matches](https://xilaiwang.github.io/DuoEar/en.html#matches), start playback and select **DuoEar**. The dribbles leave your left ear but stay on the right. The whistle stays in both ears. Switching modes keeps the same clips and volume settings.
 
-| Demo scene | Left ear | Right ear |
+| Choose a scene | DuoEar preset · Left ear | Right ear |
 | --- | --- | --- |
-| Chimes & waves | Wind chimes | Waves |
-| Class & clips | Chalk on a board | Birdsong |
-| Game & stream | Footsteps and cheers | Footsteps |
-| Two matches | Soccer whistle | Soccer whistle and basketball dribbles |
-| Share a pair | Train | Crackling fire |
-| Focus | Rain | Rain and a message alert |
+| [Chimes and waves](https://xilaiwang.github.io/DuoEar/en.html#compare) | Wind chimes | Waves |
+| [Class and clip](https://xilaiwang.github.io/DuoEar/en.html#class) | Chalk on a board | Birdsong |
+| [Game and stream](https://xilaiwang.github.io/DuoEar/en.html#gaming) | Footsteps and cheers | Footsteps |
+| [Two matches](https://xilaiwang.github.io/DuoEar/en.html#matches) | Soccer whistle | Soccer whistle and basketball dribbles |
+| [Share a pair](https://xilaiwang.github.io/DuoEar/en.html#sharing) | Train | Crackling fire |
+| [Focus](https://xilaiwang.github.io/DuoEar/en.html#focus) | Rain | Rain and a message alert |
 
-These are the starting connections for each scene in DuoEar mode. Switching scenes keeps muted sources muted and won’t turn up a level you lowered. If one side goes quiet, check its mute button and cables first.
+[Try two commentators](https://xilaiwang.github.io/DuoEar/en.html#commentary) to compare two synthetic voices. The demo shows where each voice goes. Following both games at once may still take effort.
+
+**Can’t hear a difference?** Make sure both sources are unmuted and above zero. Sending everything to both ears sounds the same as the default mix. If you’ve changed the connections, select **Restore preset**. You can also [check your left and right channels](https://xilaiwang.github.io/DuoEar/en.html#check).
 
 **Try your own mix.** In DuoEar mode, tap a source card and an ear to connect them. Tap the same pair again to disconnect. On a phone, swipe vertically to scroll or across a cable horizontally to cut it. On a computer, drag a cable or use Tab and Enter to select cards. Press Esc to stop. Playback also stops when the tab is hidden or after 60 seconds.
 
-Your browser synthesizes the examples locally. The demo never captures device audio and can’t test latency or hardware compatibility. You can also try the [silent walkthrough in Chinese](https://xilaiwang.github.io/DuoEar/demo.html). Web presets can reconnect samples. The Mac app leaves disconnected sources out of presets, so check **将采集** (Planned capture) before starting. On your phone, tap **Copy link for Mac** in the [download section](https://xilaiwang.github.io/DuoEar/en.html#download).
+**Share a scene.** Select **Share scene** to send a link to the same example. Opening it won’t start playback. On your phone, you can also copy the [download page link](https://xilaiwang.github.io/DuoEar/en.html#download) to open on your Mac.
+
+The demo uses sample sounds and never captures device audio. It can’t test latency or hardware compatibility. You can also try the [silent walkthrough in Chinese](https://xilaiwang.github.io/DuoEar/demo.html). Web presets can reconnect samples. The Mac app leaves disconnected sources out of presets, so check **将采集** (Planned capture) before starting.
 
 ## Use your own audio
 

@@ -18,16 +18,18 @@
     [11,[45,24],t(['足球应用','篮球应用'],['Match A','Match B']),t(['哨声','运球'],['Whistle','Dribbles'])],
     [9,[40,40],t(['电影','播客'],['Movie','Podcast']),t(['列车','炉火'],['Train','Fire'])],
     [11,[44,25],t(['白噪音','聊天应用'],['Focus','Chat']),t(['雨声','轻敲'],['Rain','Taps'])]
-  ].map(([initial,volumes,names,labels])=>({initial,volumes,names,labels,mask:initial,anchors:{},history:[]}));
-  let index=0, scene=scenes[0], standard=false, mask=9, anchors={}, history=scene.history;
+    ,[11,[43,29],t(['足球应用','篮球应用'],['Match A','Match B']),t(['足球','篮球'],['Soccer','Hoops'])]
+  ].map(([initial,volumes,names,labels])=>({initial,volumes,names,labels,silenced:[false,false],mask:initial,anchors:{},history:[]}));
+  let index=0, scene=scenes[0], standard=true, mask=15, anchors={}, history=scene.history;
   let selected=-1, chosenPoint, graph, context, intent=false, generation=0, timer, cleanup;
-  const cache=new Map(), silenced=[false,false], userLimits=[100,100];
+  const cache=new Map();
+  let silenced=scene.silenced;
   const gains=()=>levels.map((l,i)=>silenced[i]?0:+l.value/100);
   const muted=i=>silenced[i] || +levels[i].value===0;
   const active=i=>!!(mask & (3<<(2*i))) && !muted(i);
 
   const sceneName=()=>sceneMenu.options[index].textContent;
-  const isApp=()=>[3,5].includes(index);
+  const isApp=()=>[3,5,6].includes(index);
   const isTouch=()=>matchMedia('(pointer: coarse)').matches;
   let notice='', noticeTimer, errorMessage='', tutorial=0, coachTimer, cueTimer, guided=true;
   const simpleHint=()=>isTouch()?t('点音源再点耳朵接线，横划剪线','Tap a source and an ear. Swipe sideways to cut.'):
@@ -46,51 +48,98 @@
     finishCoach();
     if(intent) document.body.classList.add('experienced');
   }
+  const ids=['listen','class','gaming','matches','sharing','focus','commentary'].slice(0,scenes.length);
+  const normal=$('#normal'), duo=$('#duo'), quick=$('#quickCompare'), restore=$('#restore');
+  const diag=$('#soundDialog'), feedback=$('#checkStatus'), available=$('#audible');
+  const canonical=$('link[rel=canonical]').href, translation=$('#language').getAttribute('href');
+  let hold=null, warningTimer, shareToken=0, comparing=false;
+
+  const label=()=>scene.labels[1];
+  const silentSource=()=>[0,1].find(muted);
+  const custom=()=>scene.mask!==scene.initial || Object.keys(scene.anchors).length>0;
+  const identical=()=>scene.mask===15;
+  const hearing=()=>t('按住「默认混播」对比，松开还原','Hold Default mix to compare. Release to return.');
   function coach() {
-    if (!guided || index!==0 || standard || mask!==9 || !active(0) || !active(1)) return;
+    finishCoach();
+    if(!standard || mask!==15 || silentSource()!==undefined) return;
+    guided=true;
     tutorial=1;
-    for(const p of pads.slice(2)) signal(p,'light');
     tip();
     coachTimer=setTimeout(()=>{
-      if(!guided || !intent) return;
+      if(!intent || !guided || !standard)return;
       tutorial=2;
-      signal($('#swap'));tip();
-      cueTimer=setTimeout(()=>{graduate();tip();},9000);
-    },3000);
+      signal(duo);
+      tip();
+    },2800);
+  }
+  function afterSplit(){
+    if(!intent || standard || mask!==scene.initial || silentSource()!==undefined)return;
+    guided=true;
+    tutorial=3;
+    for(const p of pads.slice(2)) signal(p,'light');
+    tip();
+    cueTimer=setTimeout(()=>{
+      if(!guided || !intent || standard)return;
+      tutorial=4;
+      tip();
+    },3600);
   }
   function message() {
-    if (errorMessage) return errorMessage;
+    if(errorMessage)return errorMessage;
     if (selected>=0) return selected<2?t('再点左耳或右耳，接通或断开','Choose an ear to connect or disconnect.'):
       t('再点一个音源，接通或断开','Choose a source to connect or disconnect.');
-    if (!mask) return t('点音源再点耳机，或撤销剪线','Tap a source and an ear, or undo.');
-    if (![0,1].some(active)) return t('当前无声，请调高已接音源或解除静音','Raise a connected source or unmute it.');
-    if (notice) return notice;
-    if ([0,1].some(i=>muted(i) && mask & (3<<(2*i)))) return t('静音或零音量的线路已变淡，接法仍保留','Silent wires are dimmed. Your routing is saved.');
-    if(standard && index===3 && mask===15 && scene.mask===11)
-      return t('点 DuoEar，听左耳的运球声消失。','Select DuoEar. The dribbles will leave your left ear.');
-    if (standard) return mask===15 ?
-      (scene.mask===15?t('与 DuoEar 双耳混音相同。试试只听一路。','Same as DuoEar Mix. Try one source alone.'):
-       t('两路都在双耳。切回 DuoEar，听听哪边少了一路。','Both ears get both sounds. Switch back to hear the difference.')):
-      t('双耳只听一路。切回 DuoEar 可同时听两路。','One source in both ears. Switch back to DuoEar.');
-    if (intent && guided) {
-      if(tutorial===1) return t('左耳风铃，右耳海浪。听出来了吗？','Chimes on the left, waves on the right.');
-      if(tutorial===2) return t('试试「交换」，听海浪移到左耳','Try Swap. Listen for waves on the left.');
-      if(tutorial===3) return t('点「混音」，让双耳同时听到两种声音','Try Mix to hear both sounds in both ears.');
+    if(notice)return notice;
+    if(!mask)return t('没有连线，点音源再点耳朵','No wires. Tap a source, then an ear.');
+    if(silentSource()!==undefined) {
+      if(muted(0)&&muted(1))return t('两路已静音，无法对比','Both sounds are silent.');
+      const mutedLabel=scene.labels[silentSource()];
+      return t(mutedLabel+'已静音，无法完整对比',mutedLabel+' muted. Mix may sound the same.');
     }
-    if(index!==0 && mask===scene.initial) return [
-      '',t('左耳听课，右耳听视频。手机需 USB 接入。','Class left, clip right. The phone uses USB.'),
-      t('游戏留在双耳，直播只在左耳','Game in both ears. Stream on the left.'),
-      t('两个 Mac 应用。哨声在双耳，运球只在右耳。','Two Mac apps. Whistle in both ears, dribbles on the right.'),
-      t('一人听电影，一人听播客。各自调音量。','One earbud each. Adjust the two volumes separately.'),
-      t('两个 Mac 应用。雨声在双耳，提醒只在右耳。','Two Mac apps. Rain in both ears, chat on the right.')
-    ][index];
-    if(!intent && guided) return t('左耳风铃，右耳海浪。点「开始试听」','Chimes left, waves right. Press Play demo.');
+    if(index===6&&!intent)return t('AI 合成解说 · 从双耳混播开始','Synthetic commentary. Hear the mix first.');
+    if(comparing)return t('双耳混播中，松开还原','Hearing the mix. Release to return.');
+    if (identical() && (!standard || mask===15))return t('两种接法相同，试试推荐接法','Same mix on both sides.');
+    if(standard && mask!==15)return t('当前双耳只听一路，点「两路混合」还原','One sound in both ears. Tap Both to reset.');
+    if(standard){
+      if(!intent)return t('从混播开始，再点 DuoEar 听区别','Play the mix first. Then try DuoEar.');
+      if(!guided || tutorial===2) {
+        if(scene.mask===11)return t('点 DuoEar，听左耳的'+label()+'消失','Try DuoEar. Listen for less in the left ear.');
+        if(scene.mask===13)return t('点 DuoEar，听右耳的'+scene.labels[0]+'消失','Try DuoEar. Listen for less in the right ear.');
+        return t('点 DuoEar，听听左右有什么变化','Tap DuoEar. What changes in each ear?');
+      }
+      return t('两种声音，现在都在双耳','Both sounds are in both ears.');
+    }
+    if(mask===scene.initial){
+      if(intent&&guided&&tutorial===4)return hearing();
+      if(!intent&&index===0)return simpleHint();
+      return [
+        t('左耳风铃，右耳海浪','Chimes left. Waves right.'),
+        t('左耳听课，右耳听视频','Class left. Clip right.'),
+        t('游戏在双耳，直播只在左耳','Game in both ears. Stream on the left.'),
+        t('哨声在双耳，运球只在右耳','Whistle in both ears. Dribbles on the right.'),
+        t('一人听电影，一人听播客','One earbud each. Adjust the two volumes.'),
+        t('雨声在双耳，提醒只在右耳','Rain in both ears. Chat on the right.'),
+        t('足球解说在双耳，篮球解说只在右耳','Football in both ears. Basketball on the right.')
+      ][index];
+    }
     return simpleHint();
   }
-  function tip() {
+  function tip(){
     const msg=message();
     if(hint.textContent!==msg) hint.textContent=msg;
     hint.toggleAttribute('data-error',!!errorMessage);
+    const busy=selected>=0||!!notice||!!errorMessage||comparing;
+    available.hidden=busy||silentSource()===undefined;
+    available.textContent=t('恢复声音','Enable sound');
+    restore.hidden=busy||custom()===false||!available.hidden;
+    quick.hidden=busy||!restore.hidden||!available.hidden||standard||!intent||!guided||tutorial!==4||(index!==0&&index!==3);
+    if(!quick.hidden)quick.textContent=index===0?t('再听两场比赛 →','Try two matches →'):t('自由接线 →','Try wiring →');
+  }
+  function deadline() {
+    clearTimeout(timer);clearTimeout(warningTimer);
+    warningTimer=setTimeout(()=>{
+      if(intent) say(t('还剩 5 秒，停止后可再次试听','5 seconds left. Replay any time.'),3600);
+    },55000);
+    timer=setTimeout(()=>{stop();say(t('已试听一分钟，点按可继续','One minute up. Press play to resume.'));},60000);
   }
   function say(text,ms=3300) {
     notice=text;clearTimeout(noticeTimer);
@@ -108,7 +157,34 @@
     '<path d="M15 28a7 7 0 0 1 0-14 10 10 0 0 1 19 2 6 6 0 0 1-1 12zM17 33l-2 4m10-4-2 4m10-4-2 4"/>',
     '<path d="M37 27a6 6 0 0 1-6 6H19l-8 5v-9a6 6 0 0 1-2-5v-7a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6zM17 20h12m-12 5h7"/>'
   ];
+  // Overlay the short, localized introductions in one grid cell to keep
+  // the controls under the pointer while the selected scene changes.
+  const lead=$('.lead'), heading=$('.lead h1'), pitch=$('.lead p'), method=$('.lead .method');
+  const stack=document.createElement('div');
+  stack.className='pitches';lead.prepend(stack);
+  const firstTitle=heading.innerHTML;
+  const intros=[0,1,2].map(n=>{
+    const pane=document.createElement('div');
+    if(n===0)pane.append(pitch,method);
+    else{
+      const p=document.createElement('p'), m=document.createElement('p');
+      p.textContent=n===2?
+        t('想听雨声，又不想漏掉消息？雨声留在双耳，聊天应用的提醒只在右耳轻轻响。','Keep the rain in both ears. Hear a quiet chat alert on the right without interrupting your soundscape.'):
+        t('两场比赛同时开球，不想静音任何一场？足球留在双耳，篮球调轻，只在右耳听。','Two games at once? Keep soccer in both ears and follow basketball quietly on the right.');
+      m.className='method';
+      m.textContent=t('只需 Mac 和一副蓝牙耳机。请用两个单独的应用，同一浏览器的标签页不能分开。','No phone needed. Use separate Mac apps and one Bluetooth headset. Tabs in one browser cannot be split.');
+      pane.append(p,m);
+    }
+    stack.append(pane);return pane;
+  });
+  lead.prepend(heading);
+  function scenarioIntro(){
+    const n=isApp()?(index===5?2:1):0;
+    heading.innerHTML=n?t('一副耳机，<br>同时听两个应用。','Two apps. <br>One headset.'):firstTitle;
+    intros.forEach((pane,i)=>pane.setAttribute('aria-hidden',String(n!==i)));
+  }
   function setLabels() {
+    scenarioIntro();
     sceneMenu.value=String(index);
     scene.names.forEach((name,i)=>{
       const pad=pads[i], icon=pad.querySelector('.appicon'), graphic=pad.querySelector('img');
@@ -121,6 +197,7 @@
       levels[i].setAttribute('aria-label',name+t('音量',' volume'));
       $('#only'+i).textContent=t('只听','Only ')+scene.labels[i];
     });
+    $('#dockName').href='#'+ids[index];
     $('#dockName').textContent=t('试听中 · ','Playing · ')+sceneName();
     demo.dataset.scene=String(index);
   }
@@ -155,7 +232,7 @@
     demo.dataset.mask=String(mask);
     demo.dataset.mode=standard?'normal':'duo';
     pressed($('#normal'),standard); pressed($('#duo'),!standard);
-    $('.toolbar h2').textContent=standard?t('模拟播放','Simulation'):t('音频连线','Routing');
+    $('.toolbar h2').textContent=standard?t('模拟混播','Preview'):t('音频连线','Routing');
     $('.toolbar .tools').hidden=standard;$('.standard').hidden=!standard;
     pressed($('#together'),mask===15);
     pressed($('#only0'),mask===3);pressed($('#only1'),mask===12);
@@ -185,20 +262,35 @@
     if (graph) graph.set(gains(),mask);
     play.classList.toggle('playing',intent);
     if(intent)play.classList.remove('prompt');
+
     playLabel.textContent=intent?t('停止试听','Stop demo'):t('开始试听','Play demo');
     $('#status').textContent=(intent?t('试听中','Playing'):t('已停止','Stopped'))+' · '+names.join(' · ');
     tip();syncDock();startMeter();schedule();
   }
+  // Only decode the two embedded, localized MP3 examples on explicit play.
+  // Both use the same audio clock. No requests, permissions or recordings.
+  let spoken=null;
+  async function loadVoices(ctx) {
+    if(spoken)return;
+    const encoded=$('#speech')?.content.textContent.trim().split(/\s+/);
+    if(encoded?.length!==2)throw Error();
+    const pair=await Promise.all(encoded.map(word=>{
+      const raw=atob(word), bytes=Uint8Array.from(raw,s=>s.charCodeAt(0));
+      return ctx.decodeAudioData(bytes.buffer);
+    }));
+    if(pair.some(x=>x.numberOfChannels!==1||x.duration<11.8||x.duration>12.2))throw Error();
+    if(context===ctx)spoken=pair;
+  }
   function launchGraph() {
-    if(!cache.has(index)) cache.set(index,window.DuoSound.samples(context,index));
+    if(!cache.has(index)) cache.set(index,index===6?spoken:window.DuoSound.samples(context,index));
     const next=window.DuoSound.build(context,cache.get(index),gains(),mask);
     if(graph) graph.stop();
     graph=next;
     graph.start();
   }
   function stop(immediate=false) {
-    generation++;
-    if (intent) finishCoach();
+    endHold();clearTimeout(warningTimer);generation++;
+    if(intent){finishCoach();clearTimeout(noticeTimer);notice="";}
     intent=false;
     clearTimeout(timer);
     if (graph) {graph.stop();graph=null;}
@@ -219,7 +311,7 @@
   async function start() {
     const id=++generation;
     clearTimeout(cleanup);
-    errorMessage='';intent=true;update();
+    errorMessage='';notice='';clearTimeout(noticeTimer);intent=true;update();
     try {
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!context) context=new Audio();
@@ -236,12 +328,13 @@
         }
       },5000);
       await ctx.resume();
+      if(id===generation&&index===6)await loadVoices(ctx);
       if (!intent || id!==generation) return;
       if (document.hidden) {stop(true);return;}
       clearTimeout(timer);
       launchGraph();
       coach();
-      timer=setTimeout(() => {stop();say(t('已试听一分钟，点按可继续','One minute up. Press play to resume.'));},60000);
+      deadline();
       update();
     } catch (_) {
       if (id!==generation) return;
@@ -425,17 +518,13 @@
     if(selected<0 || (i<2)===(selected<2)) select(selected===i?-1:i,p);
     else connect(selected,i,chosenPoint,p);
   }
-  // Call change with back=true for a temporary preview, never writing the undo stack.
-  function compare(next) {
-    cancel();graduate();say('');
-    if (next) {
-      if(!standard && scene.mask===15) say(t('当前正是双耳混音。试试只听其中一路。','Already mixed. Try a single source.'));
-      standard=true;
-      change(next,{},null,true,true);
-    } else {
-      standard=false;
-      change(scene.mask,scene.anchors,null,true,true);
-    }
+  // Ordinary mix is a non-destructive preview. A short activation commits
+  // that view, while a hold leaves the user’s entire wiring untouched.
+  function compare(next,temporary=false) {
+    cancel();graduate();select(-1);say('');
+    standard=!!next;
+    change(next||scene.mask,standard?{}:scene.anchors,null,true,true);
+    if(!temporary && !standard)afterSplit();
     renew();
   }
   function renew() {
@@ -443,63 +532,120 @@
     demo.classList.remove('renew');
     requestAnimationFrame(()=>demo.classList.add('renew'));
   }
+  function endHold(revert=true) {
+    if(!hold)return;
+    const old=hold;
+    hold=null;comparing=false;
+    clearTimeout(old.timeout);
+    if(old.id!==null && normal.hasPointerCapture?.(old.id))normal.releasePointerCapture(old.id);
+    if(old.started && revert) compare(0,true);
+  }
+  function beginHold(id,key=false) {
+    if(hold||standard||!intent)return;
+    const h=hold={id,started:false};
+    const begin=()=>{
+      if(h!==hold||standard||!intent)return;
+      h.started=true;comparing=true;
+      compare(15,true);
+    };
+    if(key)begin();else h.timeout=setTimeout(begin,260);
+  }
+  let suppressPointerClick=false;
+  normal.addEventListener('pointerdown',e=>{
+    if(e.button!==0||e.isPrimary===false)return;
+    suppressPointerClick=false;
+    beginHold(e.pointerId);
+    if(hold && hold.id===e.pointerId) {
+      try{normal.setPointerCapture(e.pointerId);}catch(_){}
+    }
+  });
+  for(const kind of ['pointerup','pointercancel','lostpointercapture']){
+    normal.addEventListener(kind,e=>{
+      if(!hold||hold.id!==e.pointerId)return;
+      suppressPointerClick=hold.started || kind!=='pointerup';
+      endHold();
+    });
+  }
+  normal.oncontextmenu=e=>e.preventDefault();
+  normal.onclick=e=>{
+    if(suppressPointerClick && e.detail!==0){suppressPointerClick=false;return;}
+    endHold();if(!standard)compare(15);
+  };
+  duo.onclick=()=>{endHold();if(standard)compare(0);};
+  demo.addEventListener('keydown',e=>{
+    if(e.code!=='Space'||e.target!==demo||e.metaKey||e.ctrlKey||e.altKey)return;
+    e.preventDefault();
+    if(!e.repeat)beginHold(null,true);
+  });
+  window.addEventListener('keyup',e=>{if(e.code==='Space' && hold?.id===null)endHold();});
+  demo.addEventListener('focusout',e=>{if(e.target===demo && hold?.id===null)endHold();});
+  window.addEventListener('blur',()=>endHold());
+  restore.onclick=()=>{
+    endHold();graduate();select(-1);say('');
+    if(standard)compare(0,true);
+    change(scene.initial,{},null,false,true);
+    afterSplit();renew();duo.focus({preventScroll:true});
+  };
+  available.onclick=()=>{
+    graduate();say('');
+    levels.forEach((level,i)=>{
+      if(muted(i)){
+        silenced[i]=false;
+        if(!+level.value) level.value=Math.min(24,scene.volumes[i]);
+        scene.volumes[i]=+level.value;
+      }
+    });
+    update();if(standard&&intent)coach();
+  };
   function chooseScene(n,reset=false) {
-    if (!Number.isInteger(n) || !scenes[n]) return;
-    cancel();graduate();say('');
+    if (!Number.isInteger(n) || !scenes[n])return;
+    endHold();cancel();graduate();select(-1);say('');errorMessage='';
+    ++shareToken;
+    $('#shareResult').hidden=true;
     const replaced=n!==index;
     scene=scenes[n];index=n;history=scene.history;
-    if(reset && (scene.mask!==scene.initial || Object.keys(scene.anchors).length)) {
+    if(reset && custom()){
       history.push({mask:scene.mask,anchors:scene.anchors});
+      if(history.length>60)history.shift();
       scene.mask=scene.initial;scene.anchors={};
     }
-    if (reset) standard=false;
-    levels.forEach((l,i)=>{l.value=String(Math.min(scene.volumes[i],userLimits[i]));});
+    standard=true;silenced=scene.silenced;
+    levels.forEach((l,i)=>{l.value=String(scene.volumes[i]);});
     setLabels();
-    // Keep the outgoing graph unmodified until the next buffers are ready.
     const old=graph;
-    if (replaced) graph=null;
-    change(standard?15:scene.mask,standard?{}:scene.anchors,null,true,true);
-    if(replaced && old) {
+    if(replaced)graph=null;
+    change(15,{},null,true,true);
+    if(replaced && !old && intent){stop(true);start();}
+    if(replaced && old){
       graph=old;
-      try {launchGraph();}
-      catch (_) {stop(true);errorMessage=t('未能切换声音，请重试','Could not switch samples. Please retry.');}
+      if(n===6 && !spoken) {
+        stop(true);start();
+      } else {
+        try{launchGraph();}
+        catch(_){stop(true);errorMessage=t('未能切换声音，请重试','Could not switch samples. Try again.');}
+      }
       update();
     }
-    if(n) story(n-1);
+    if(intent&&graph){deadline();coach();}
+    if(n)story(n===6?2:n-1);
     renew();
   }
-  sceneMenu.onchange=()=>chooseScene(Number(sceneMenu.value));
-  $('#normal').onclick=()=>{if(!standard)compare(15);};
-  $('#duo').onclick=()=>{if(standard)compare(0);};
+  sceneMenu.onchange=()=>{chooseScene(Number(sceneMenu.value));writeScene(ids[index]);};
   $('#together').onclick=()=>compare(15);
   $('#only0').onclick=()=>compare(mask===3?15:3);
   $('#only1').onclick=()=>compare(mask===12?15:12);
   $('#split').onclick=()=>{if(!standard){graduate();say('');change(9);}};
-  $('#mix').onclick=()=>{
-    if (standard)return;
-    const guide=guided && intent;
-    graduate();say('');change(15);
-    if (guide) {
-      say(t('两路都在双耳了。试试划断一根线。','Both in both ears. Swipe across a wire to cut it.'),4500);
-      if (!motion.matches) pluck(1,42);
-    }
-  };
+  $('#mix').onclick=()=>{if(!standard){graduate();say('');change(15);}};
   $('#swap').onclick=()=>{
-    if (standard)return;
-    if(guided && intent && tutorial<=2) {
-      clearTimeout(coachTimer);clearTimeout(cueTimer);
-      $('#swap').classList.remove('prompt');
-      tutorial=3;signal($('#mix'));
-      cueTimer=setTimeout(()=>{graduate();tip();},7500);
-    } else graduate();
-    say('');
+    if(standard)return;
+    graduate();say('');
     change(((mask&5)<<1)|((mask&10)>>1));
   };
   $('#undo').onclick=undo;
   levels.forEach((l,i)=>{
     l.addEventListener('input',()=>{
       graduate();say('');
-      userLimits[i]=+l.value;update();
+      scene.volumes[i]=+l.value;update();
     });
     mutes[i].addEventListener('click',()=>{graduate();say('');silenced[i]=!silenced[i];update();});
   });
@@ -554,6 +700,7 @@
   }
   board.addEventListener('pointerdown',e=>{
     if (e.pointerType==='touch' && drag && e.pointerId!==drag.id) {cancel();return;}
+    if (standard && intent && e.target.closest('.pad'))say(t('点 DuoEar 自由接线','Switch to DuoEar to wire sounds.'));
     if (standard || e.button!==0 || drag || e.target.closest('input,.mute')) return;
     if (e.pointerType!=='touch' && !e.target.closest('.pad')) board.focus({preventScroll:true});
     const p=point(e);
@@ -625,22 +772,139 @@
     rim.className='rim';rim.setAttribute('aria-hidden','true');
     card.append(rim);
   });
-  // Scene links are explicit play commands. Switching the menu alone never starts audio.
-  all('[data-preset]').forEach(a=>a.onclick=()=>{
-    chooseScene(Number(a.dataset.preset),true);
-    if (!intent) start();
-    play.focus({preventScroll:true});
+  function writeScene(id,move=false){
+    const hash='#'+id;
+    if(location.hash!==hash){
+      try{ window.history.replaceState(null,'',hash); }catch(_){}
+    }
+    $('#language').setAttribute('href',translation+hash);
+    if(move){
+      demo.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
+      play.focus({preventScroll:true});
+    }
+  }
+  function preset(n) {
+    chooseScene(n,true);
+    writeScene(ids[n],true);
+    if(!intent)start();
+  }
+  all('[data-preset]').forEach(a=>a.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();preset(Number(a.dataset.preset));
   });
-  $('#compareLink').onclick=()=>{
-    chooseScene(3,true);
-    compare(15);
-    if(!intent) start();
-    play.focus({preventScroll:true});
+  for(const [a,n] of [[$('#compareLink'),3],[$('#voiceLink'),6]])if(a)a.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();preset(n);
+  };
+  quick.onclick=()=>{
+    if(index===0)preset(3);
+    else{graduate();say(simpleHint(),5100);demo.focus({preventScroll:true});}
+  };
+  const holder=$('#shareResult'),field=$('#shareText');
+  field.onclick=()=>field.select();
+  $('#share').onclick=async()=>{
+    const id=++shareToken, url=canonical+'#'+ids[index];
+    holder.hidden=true;
+    try {
+      if(isTouch()&&navigator.share) {
+        await navigator.share({title:'DuoEar · '+sceneName(),url});
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      if(id===shareToken)say(t('已复制「'+sceneName()+'」试听链接','Copied the '+sceneName()+' link.'));
+    } catch(e) {
+      if(id!==shareToken||e.name==='AbortError')return;
+      field.value=url;holder.hidden=false;
+      field.focus();field.select();
+    }
+  };
+
+  // One short, single-channel chime. A second check, closing or backgrounding
+  // immediately disposes of the previous test. Never change the OS audio device.
+  let checkCtx,checkTimer,checkID=0;
+  function finishCheck(){
+    ++checkID;clearTimeout(checkTimer);
+    if(checkCtx&&checkCtx.state!=='closed')checkCtx.close().catch(()=>{});
+    checkCtx=null;
+    for(const b of all('.test-pair button'))pressed(b,false);
+  }
+  async function chime(side){
+    finishCheck();
+    const id=checkID;
+    try{
+      const A=window.AudioContext||window.webkitAudioContext, ctx=checkCtx=new A();
+      if(ctx.destination.maxChannelCount===1)throw Error();
+      checkTimer=setTimeout(()=>{finishCheck();feedback.textContent=t('请检查声音权限','Check playback permission.');},4300);
+      await ctx.resume();
+      if(checkID!==id||!diag.open||document.hidden)return;
+      clearTimeout(checkTimer);
+      const sample=ctx.createBuffer(1,Math.ceil(.84*ctx.sampleRate),ctx.sampleRate);
+      const data=sample.getChannelData(0);
+      for(let i=0;i<data.length;i++){
+        const t=i/ctx.sampleRate,phase=t*2*Math.PI*720;
+        data[i]=.046*(Math.sin(phase)+.3*Math.sin(phase*2.04))*Math.min(1,t*70)*Math.exp(-5.5*t)*Math.min(1,(data.length-i)/700);
+      }
+      const src=ctx.createBufferSource(),merger=ctx.createChannelMerger(2);
+      src.buffer=sample;src.connect(merger,0,side);merger.connect(ctx.destination);
+      pressed(side?$('#testRight'):$('#testLeft'),true);
+      feedback.textContent=side?t('只应在右耳听到风铃','Chime in the right ear only.'):t('只应在左耳听到风铃','Chime in the left ear only.');
+      src.start();checkTimer=setTimeout(finishCheck,930);
+    }catch(_){
+      if(id!==checkID)return;
+      finishCheck();feedback.textContent=t('请检查立体声输出和声音权限','Check your stereo output and playback permission.');
+    }
+  }
+  $('#testLeft').onclick=()=>chime(0);$('#testRight').onclick=()=>chime(1);
+  function showCheck(){
+    endHold();if(intent)stop(true);
+    feedback.textContent='';
+    if(!diag.open)diag.showModal();
+  }
+  function dismissCheck(){
+    finishCheck();
+    if(diag.open)diag.close();
+    if(location.hash==='#check')writeScene(ids[index]);
+  }
+  $('#helpSound').onclick=showCheck;
+  $('#closeCheck').onclick=dismissCheck;
+  diag.addEventListener('cancel',e=>{e.preventDefault();dismissCheck();});
+  diag.addEventListener('close',()=>{if(!diag.open)finishCheck();});
+  diag.addEventListener('click',e=>{
+    if(e.target===diag && (e.clientX<box(diag).left||e.clientX>box(diag).right||e.clientY<box(diag).top||e.clientY>box(diag).bottom))dismissCheck();
+  });
+  $('#checkStart').onclick=()=>{dismissCheck();preset(0);};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)finishCheck();});
+  window.addEventListener('pagehide',finishCheck);
+
+  function followLink() {
+    const key=location.hash.slice(1);
+    if(key==='check'){$('#language').setAttribute('href',translation+'#check');showCheck();return;}
+    if(diag.open)dismissCheck();
+    const n=key==='compare'?0:ids.indexOf(key);
+    if(n<0)return;
+    if(intent)stop(true);
+    chooseScene(n,true);
+    $('#language').setAttribute('href',translation+'#'+key);
+    requestAnimationFrame(()=>{
+      if(location.hash==='#'+key)demo.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  }
+  window.addEventListener('hashchange',followLink);
+  followLink();
+  $('#dockName').onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();writeScene(ids[index],true);
   };
   function getMacLink() {return $('link[rel="canonical"]').href+'#download';}
+  const sendLink=$('#sendMac');
+  sendLink.onclick=async()=>{
+    try{await navigator.share({title:'DuoEar · Mac',url:getMacLink()});}
+    catch(e){if(e.name!=='AbortError')$('.get .copy').click();}
+  };
   const mobile=matchMedia('(max-width: 600px), (pointer:coarse)');
   function crossDevice() {
     $('.getMac').hidden=mobile.matches;
+    sendLink.hidden=!mobile.matches||!navigator.share;
     all('.copy').forEach(b=>{b.hidden=!mobile.matches;});
     resize();
   }
@@ -676,10 +940,6 @@
         field.focus();field.select();field.onclick=()=>field.select();
       }
     };
-  });
-  // Keep a deep-linked demo in context even when the introduction stacks above it.
-  if(location.hash==='#listen') requestAnimationFrame(()=>{
-    if (location.hash==='#listen') demo.scrollIntoView({block:'start',behavior:'instant'});
   });
   signal(play);
   const motionButton=$('#motion'),image=$('#guideimg'),motionLabel=motionButton.querySelector('span');
