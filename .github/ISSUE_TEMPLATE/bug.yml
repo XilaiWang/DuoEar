@@ -1,0 +1,70 @@
+name: 使用问题
+description: 报告可公开描述的安装、界面或播放问题
+title: "[使用问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。请先查看仓库中的 SUPPORT.md。
+        如果发生意外外放、越界采集、静音失效、无法停止或其他隐私风险，请暂停原媒体，停止采集并退出，按 SECURITY.md 私下反馈。
+        不要提交录音、设备名称、标识、账号、通话截图、偏好文件或原始日志。
+  - type: input
+    id: version
+    attributes:
+      label: DuoEar 版本、构建号和 macOS 版本
+      placeholder: 例如 0.23.3 Beta（46），macOS 26.x
+    validations:
+      required: true
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: 使用场景
+      options:
+        - 网页接线练习
+        - 安装或更新
+        - 只用 Mac
+        - Mac 和一台 iPhone
+        - 两台 iPhone
+        - 扬声器直出或分流
+        - 关窗和退出
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: devices
+    attributes:
+      label: 设备类别与连接方式
+      placeholder: 例如 Apple 芯片笔记本、USB 手机、蓝牙立体声耳机
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 简述模式、接线和操作顺序，写明「将采集」中的应用数量和手机是否在内。仅用非私密内容。不要写应用名或设备名。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 希望看到或听到什么
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果和发生频率
+    validations:
+      required: true
+  - type: textarea
+    id: observations
+    attributes:
+      label: 已核对的诊断信息（选填）
+      description: 仅摘录「声音诊断 → 诊断摘要」中相关的状态或计数。请勿粘贴整份日志。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开前确认
+      options:
+        - label: 我已移除敏感信息，且此问题不涉及需私下报告的安全或隐私风险。
+          required: true

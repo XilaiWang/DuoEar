@@ -1,0 +1,30 @@
+DuoEar Binary Use License 1.0
+
+DuoEar 二进制使用许可 1.0
+随 DuoEar 0.15.0 起采用本许可的版本提供
+
+1. 免费使用
+
+DuoEar 自有部分的权利人允许个人免费安装和使用合法取得的 DuoEar 应用。企业、学校、非营利组织和其他单位也可以免费内部使用，包括用于日常业务。个人可在本人使用的设备上安装。单位可以为内部使用在本单位管理的设备上部署。为以上用途可以复制完整、未经修改的应用并保留合理的备份。请保留随包的许可和署名。
+
+2. 源码与对外分发
+
+这份许可只覆盖随附的应用及其配套使用说明。DuoEar 自有源码的权利由相应权利人保留。即使可以查看源码，本许可也不授予复制、修改或发布自有源码的权利。除上文允许的内部部署和备份外，重新打包、向他人提供下载、转售、捆绑分发或再许可 DuoEar 应用均须另行取得权利人许可。欢迎分享权利人发布的下载页面链接。适用法律赋予且不得排除的权利不受影响。
+
+3. 第三方部分
+
+第三方内容遵循各自许可。SplitEar 和 iPhone Audio 的相关代码适用随附的 MIT 许可。上文对 DuoEar 自有部分的限制不改变你依据这些许可享有的权利。出处和完整原文见「许可与来源」中的第三方代码、SplitEar 和 iPhone Audio。
+
+4. 使用提醒
+
+切换设备或停止分流可能让原播放器恢复直出。首次使用前请调低音量，先用非私密内容确认声路。应用按现状提供，不保证所有系统和设备组合均能持续兼容，也不保证所有声音都不会外放。
+
+English
+
+1. Free use. The rights holders of DuoEar’s original contributions allow individuals to install and use a lawfully obtained copy of the app free of charge on devices they use. Organizations, including businesses and schools, may use the app internally at no charge, including in business operations. They may deploy it on devices they manage for that purpose. You may make complete, unmodified copies for these uses and reasonable backups. Keep all accompanying licenses and notices.
+
+2. Source and redistribution. This license covers the app and accompanying user instructions. The respective rights holders reserve rights in DuoEar’s original source. Access to that source does not grant permission to copy, modify or publish it. Except for the internal deployment and backups allowed above, repackaging, external distribution, hosting downloads, resale, bundling and sublicensing require separate permission from the rights holders. You may share links to the publisher’s download page. Mandatory rights under applicable law are unaffected.
+
+3. Third-party components retain their own licenses. The restrictions on DuoEar’s original work do not limit your rights under the MIT licenses for the relevant portions of SplitEar and iPhone Audio. See the included third-party notices and both full license texts.
+
+4. Use the app at low volume with non-sensitive test audio first. Changing devices or stopping routing may restore direct output. The app is provided as is, without a guarantee of continued compatibility or prevention of all speaker playback.

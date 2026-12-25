@@ -1,0 +1,37 @@
+name: 参与测试与体验反馈
+description: 报名后续 Mac 真机测试，或反馈网页练习与操作体验
+title: "[Beta] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此表单公开可见。请勿发送联系方式、截图、录音、设备名称或标识。报名无需公开邮箱，后续安排会在仓库公布。
+        如涉及外放、越界采集、权限或隐私风险，请按 SECURITY.md 私下报告。
+  - type: dropdown
+    id: goal
+    attributes:
+      label: 参与方式
+      options:
+        - 我想报名下一轮 Mac 真机测试
+        - 我想反馈网页练习体验
+        - 我有使用建议
+    validations:
+      required: true
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: 想尝试的场景
+      multiple: true
+      options:
+        - 两个 Mac 应用
+        - Mac 与一台 iPhone
+        - 双 iPhone
+        - 扬声器左右分流
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: 你想验证什么，或者在哪一步遇到了困难（选填）
+      placeholder: 例如不确定剪线后是否还会采集声音。
