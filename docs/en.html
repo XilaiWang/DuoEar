@@ -12,45 +12,61 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xilaiwang.github.io/DuoEar/images/share-en.png">
 <link rel="canonical" href="https://xilaiwang.github.io/DuoEar/en.html"><link rel="alternate" hreflang="zh-Hans" href="https://xilaiwang.github.io/DuoEar/"><link rel="alternate" hreflang="en" href="https://xilaiwang.github.io/DuoEar/en.html">
 <link rel="icon" href="images/duoear.png">
-<link rel="stylesheet" href="site.css?v=listen1">
-<script defer src="audio.js?v=listen1"></script><script defer src="play.js?v=listen1"></script></head>
+<link rel="stylesheet" href="site.css?v=scene2">
+<script defer src="audio.js?v=scene2"></script><script defer src="play.js?v=scene2"></script></head>
 <body>
 <header><div class="bound nav">
  <a href="#top" class="word"><img width="42" height="42" src="images/duoear.png" alt="">DuoEar</a>
- <nav aria-label="Main"><a href="#scenes">Uses</a><a href="#start">Setup</a><a href="https://github.com/XilaiWang/DuoEar">GitHub</a><a id="language" href="index.html" lang="zh-Hans">简体中文</a></nav>
+ <nav aria-label="Main"><a href="#why">Why split?</a><a href="#scenes">Examples</a><a href="#start">Setup</a><a href="https://github.com/XilaiWang/DuoEar">GitHub</a><a id="language" href="index.html" lang="zh-Hans">简体中文</a></nav>
 </div></header>
 <main id="top">
 <section class="hero bound">
  <div class="lead">
   <h1>Two devices. <br>One headset.</h1>
-  <p>Hear your Mac on the left and your iPhone on the right at the same time. You can also split two Mac apps or mix both sources in both ears.</p>
-  <p class="method">Pair Bluetooth headphones with your Mac. Connect your iPhone with one USB data cable. No phone needed for Mac apps.</p>
+  <p>A video arrives on your phone during a live stream. Keep your Mac in your left ear and play the clip in your right without switching headphones.</p>
+  <p class="method">Pair your headphones with your Mac. Keep your iPhone plugged in via USB. No phone app needed. You can also split two Mac apps without a phone.</p>
+  <a class="why-link" href="#why">Why split if I can already play both?<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
  </div>
- <div class="install"><a class="cta" href="#download"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Free Mac download</a>
+ <div class="install">
+  <a class="cta getMac" href="#download"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Free Mac download</a>
+  <button class="copy cta" type="button" hidden>Copy link for Mac</button>
   <a class="guide" href="#start">See the setup<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-  <p>Apple silicon · macOS 26.0+ · Stereo Bluetooth headphones</p>
-  <p class="proof"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 4 5v6c0 6 4 9 8 11 4-2 8-5 8-11V5zM8.5 11.5l2.5 2.6 4.7-5.2"/></svg>Apple notarized. Audio stays on your Mac. Chinese app, English guide.</p>
+  <p><a href="#download">Requirements</a> · Apple silicon · macOS 26.0+ · Stereo Bluetooth</p>
+  <p class="proof"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 4 5v6c0 6 4 9 8 11 4-2 8-5 8-11V5zM8.5 11.5l2.5 2.6 4.7-5.2"/></svg>0.23.3 Beta · Notarized by Apple. Local processing. Chinese app.</p>
  </div>
  <section class="demo" id="listen" data-mask="9" aria-label="Interactive stereo demo">
-  <div class="toolbar"><h2><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/></svg>Try it</h2>
-    <div class="tools">
-      <button type="button" id="split" aria-pressed="true">Split</button><button type="button" id="mix" aria-pressed="false">Mix</button>
-      <button type="button" id="swap" title="Swap sides" aria-label="Swap sides"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg><span>Swap</span></button>
-      <button type="button" id="undo" title="Undo wiring" aria-label="Undo wiring" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m8 5-5 5 5 5M3 10h12a5 5 0 0 1 0 10h-4"/></svg></button>
-    </div>
+  <div class="transport"><button type="button" id="play" disabled aria-describedby="safety"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5" fill="currentColor" stroke="none"/></svg><span>Play demo</span></button>
+   <p id="safety">Use headphones at low volume.<br>Sample sounds only. No recording.</p></div>
+  <div class="topline">
+   <label class="scene"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/></svg><select id="scene" aria-label="Choose a demo scene"><option value="0">Chimes & waves</option><option value="1">Class & clips</option><option value="2">Game & stream</option><option value="3">Two matches</option><option value="4">Share a pair</option><option value="5">Focus</option></select><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></label>
+   <div class="switch" role="group" aria-label="Compare the same sounds in two modes">
+    <button type="button" id="normal" aria-pressed="false">Standard</button>
+    <button type="button" id="duo" aria-pressed="true">DuoEar</button>
+   </div>
+  </div>
+  <div class="toolbar">
+   <h2>Routing</h2>
+   <div class="tools">
+    <button type="button" id="split" aria-pressed="true">Split</button><button type="button" id="mix" aria-pressed="false">Mix</button>
+    <button type="button" id="swap" title="Swap sides" aria-label="Swap sides"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg><span>Swap</span></button>
+    <button type="button" id="undo" title="Undo wiring" aria-label="Undo wiring" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m8 5-5 5 5 5M3 10h12a5 5 0 0 1 0 10h-4"/></svg></button>
+   </div>
+   <div class="standard tools" hidden><button id="together" type="button" aria-pressed="true">Both</button><button id="only0" type="button" aria-pressed="false"></button><button id="only1" type="button" aria-pressed="false"></button></div>
   </div>
   <div id="board" aria-label="Audio connections" role="group">
     <canvas id="wires" aria-hidden="true"></canvas>
     <div class="source card mac">
   <button type="button" class="pad" data-node="mac" aria-pressed="false" aria-label="Mac · Chimes">
-    <img src="images/laptop.png" alt="" draggable="false"><span><strong>Mac</strong><small>Chimes</small></span>
+    <img src="images/laptop.png" alt="" draggable="false">
+    <span class="appicon" aria-hidden="true" hidden></span><span class="name"><strong>Mac</strong><small>Chimes</small></span>
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
   <div class="volume"><button type="button" class="mute" data-source="0" aria-label="Mute Mac" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M2 9h4l5-5q1-1 1 1v14q0 2-1 1l-5-5H2z"/><path d="M15.4 8.2a6 6 0 0 1 0 7.6M18.4 5a11 11 0 0 1 0 14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M2 9h4l5-5q1-1 1 1v14q0 2-1 1l-5-5H2z"/><path d="m16 9 6 6m0-6-6 6"/></svg></button>
    <input id="mac-volume" type="range" min="0" max="100" value="48" aria-label="Mac volume"><span class="level">48%</span>
   </div>
 </div><div class="source card phone">
   <button type="button" class="pad" data-node="phone" aria-pressed="false" aria-label="iPhone · Waves">
-    <img src="images/phone.png" alt="" draggable="false"><span><strong>iPhone</strong><small>Waves</small></span>
+    <img src="images/phone.png" alt="" draggable="false">
+    <span class="appicon" aria-hidden="true" hidden></span><span class="name"><strong>iPhone</strong><small>Waves</small></span>
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
   <div class="volume"><button type="button" class="mute" data-source="1" aria-label="Mute iPhone" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M2 9h4l5-5q1-1 1 1v14q0 2-1 1l-5-5H2z"/><path d="M15.4 8.2a6 6 0 0 1 0 7.6M18.4 5a11 11 0 0 1 0 14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M2 9h4l5-5q1-1 1 1v14q0 2-1 1l-5-5H2z"/><path d="m16 9 6 6m0-6-6 6"/></svg></button>
    <input id="phone-volume" type="range" min="0" max="100" value="48" aria-label="iPhone volume"><span class="level">48%</span>
@@ -58,32 +74,47 @@
 </div>
     <button class="ear card pad" type="button" data-node="left" aria-pressed="false">
   <img src="images/left.png" alt="" draggable="false">
-  <span><strong>Left</strong><small>Chimes</small></span></button><button class="ear card pad" type="button" data-node="right" aria-pressed="false">
+  <span class="eartext"><strong>Left</strong><small>Chimes</small></span></button><button class="ear card pad" type="button" data-node="right" aria-pressed="false">
   <img src="images/right.png" alt="" draggable="false">
-  <span><strong>Right</strong><small>Waves</small></span></button>
+  <span class="eartext"><strong>Right</strong><small>Waves</small></span></button>
   </div>
-  <div id="hint" role="status">Drag or tap two cards to connect. Tap to pluck. Swipe to cut.</div>
-  <div class="transport"><button type="button" id="play" disabled aria-describedby="safety"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5" fill="currentColor" stroke="none"/></svg><span>Play demo</span></button>
-   <p id="safety">Use headphones at low volume.<br>Sample sounds only. No recording.</p></div>
+  <div id="hint" role="status">Put on headphones and press Play demo.</div>
   <div id="status" role="status" aria-atomic="true"></div>
-  <noscript>Enable JavaScript to listen, or read the setup guide.</noscript>
+  <noscript>Enable JavaScript to listen, or read the guide below.</noscript>
  </section>
+</section>
+<section id="why" class="bound why">
+ <div><h2>I can play both. <br>Why split them?</h2>
+ <p>If you just want music with the occasional alert, ordinary playback may be all you need. Try DuoEar when it matters which side a sound comes from.</p>
+ <a class="guide" href="#listen" id="compareLink"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>Play both matches together</a>
+ <small>Use headphones at low volume. Then select DuoEar and listen to your left ear.</small></div>
+ <dl>
+  <div><dt>Two apps through one headset</dt>
+  <dd>A Mac can play several apps at once. Turning the second match down helps, but the volume control alone can’t move its commentary to your right ear.</dd></div>
+  <div><dt>One earbud and the Mac speakers</dt>
+  <dd>That can work at home. At the library, in the office or on a train, people nearby can hear your speakers, and you have to leave one ear free.</dd></div>
+  <div><dt>With DuoEar, choose a side for each source</dt>
+  <dd>Keep the main match in both ears. Add the other quietly on the right. Or use one ear per app and swap in a USB-connected iPhone. Both sources can stay in your headphones.</dd></div>
+ </dl>
 </section>
 <section class="bound scenes" id="scenes">
  <h2>What would you listen to together?</h2>
- <div class="tabs" role="group" aria-label="Examples"><button type="button" id="case0" aria-controls="story0" aria-pressed="true">Phone clips</button><button type="button" id="case1" aria-controls="story1" aria-pressed="false">Gaming</button><button type="button" id="case2" aria-controls="story2" aria-pressed="false">Two matches</button><button type="button" id="case3" aria-controls="story3" aria-pressed="false">Share a pair</button></div>
+ <div class="tabs" role="group" aria-label="Examples"><button type="button" id="case0" aria-controls="story0" aria-pressed="true">Class & clips</button><button type="button" id="case1" aria-controls="story1" aria-pressed="false">Gaming</button><button type="button" id="case2" aria-controls="story2" aria-pressed="false">Two matches</button><button type="button" id="case3" aria-controls="story3" aria-pressed="false">Share a pair</button><button type="button" id="case4" aria-controls="story4" aria-pressed="false">Focus</button></div>
  <article id="story0" class="story" aria-labelledby="title0">
  <div><h3 id="title0">Switch twice for a ten-second clip?</h3><p>A classmate sends you a clip during a live lecture. You’re in the library, and by the time you switch your earbuds to your phone and back, the lecturer is on the next slide.</p><p>Before class, connect your iPhone to the Mac with a USB data cable. Enable USB audio and set up Split. Turn down just the phone when you play the clip.</p></div>
- <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>Left</small><b>Mac lecture</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>Right</small><b>iPhone clip</b></span></div></div><a href="#listen" data-preset="9">Try this with sample sounds<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>Left</small><b>Mac lecture</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>Right</small><b>iPhone clip</b></span></div></div><a href="#listen" data-preset="1"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>Play · Chalk and birds</a><small>Simulated sounds. Use headphones at low volume.</small></div>
 </article><article id="story1" class="story" aria-labelledby="title1">
  <div><h3 id="title1">Keep your game in stereo and the stream in one ear.</h3><p>You want to hear which side footsteps are coming from in a phone game. You also want to follow a match on your Mac, but the commentary drowns out the game.</p><p>Connect iPhone audio to both ears. Send the commentary quietly to the left. USB and Bluetooth can add delay, so try a casual game first.</p></div>
- <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>Left</small><b>Game + stream</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>Right</small><b>Game</b></span></div></div><a href="#listen" data-preset="13">Try this with sample sounds<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>Left</small><b>Game + stream</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>Right</small><b>Game</b></span></div></div><a href="#listen" data-preset="2"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>Play · Cheers and footsteps</a><small>Simulated sounds. Use headphones at low volume.</small></div>
 </article><article id="story2" class="story" aria-labelledby="title2">
- <div><h3 id="title2">You mute one match. The score changes.</h3><p>Both matches kick off at once. You want to focus on one without checking the other window every thirty seconds.</p><p>Keep one match in stereo. Put the other quietly in your right ear and look over when the crowd roars. Use two separately selectable Mac apps. Tabs in one browser share a source.</p></div>
- <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>Left</small><b>Match A</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>Right</small><b>Match A + B</b></span></div></div><a href="#listen" data-preset="11">Try this with sample sounds<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+ <div><h3 id="title2">You mute one match. The score changes.</h3><p>Both matches kick off at once. You want to focus on one without checking the other window every thirty seconds.</p><p>Keep one match in stereo. Put the other quietly in your right ear and look over when play picks up. Use two separately selectable Mac apps. Tabs in one browser share a source.</p></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>Left</small><b>Match A</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>Right</small><b>Match A + B</b></span></div></div><a href="#listen" data-preset="3"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>Play · Whistle and dribbles</a><small>Simulated sounds. Use headphones at low volume.</small></div>
 </article><article id="story3" class="story" aria-labelledby="title3">
  <div><h3 id="title3">Two people on a train. One pair of earbuds.</h3><p>You want to finish a movie on your Mac. Your travel companion has ten minutes of a podcast left on your iPhone.</p><p>Take one earbud each and set the volumes separately. DuoEar folds both channels into the assigned ear. Pause other audio first as some apps can still play directly.</p></div>
- <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>Left</small><b>Your movie</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>Right</small><b>Their podcast</b></span></div></div><a href="#listen" data-preset="9">Try this with sample sounds<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>Left</small><b>Your movie</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>Right</small><b>Their podcast</b></span></div></div><a href="#listen" data-preset="4"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>Play · Train and fire</a><small>Simulated sounds. Use headphones at low volume.</small></div>
+</article><article id="story4" class="story" aria-labelledby="title4">
+ <div><h3 id="title4">Waiting for a reply while you work?</h3><p>Rain helps you concentrate, but you need one more figure from a colleague before you can finish the report.</p><p>Keep the rain in both ears and put a quiet chat app on the right. This needs two selectable Mac apps. System alerts may play separately.</p></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>Left</small><b>Rain</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>Right</small><b>Rain + alert</b></span></div></div><a href="#listen" data-preset="5"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>Play · Rain and taps</a><small>Simulated sounds. Use headphones at low volume.</small></div>
 </article>
 </section>
 <section class="wash" id="start"><div class="bound setup">
@@ -103,12 +134,15 @@
 <p><a href="https://support.apple.com/en-us/116943">Identify your chip</a> · <a href="https://support.apple.com/en-us/122867">Check macOS 26 models</a></p><p>This round used an M3 MacBook Air running macOS 26.6 and AirPods Pro. Other models have not been individually verified. No phone is required for Mac-only use.</p></div></details></div>
  <div class="get"><h2>DuoEar <span>0.23.3 Beta</span></h2>
  <p>Build 46 · Signed and notarized by Apple. Free for personal and internal use. The app interface is in Chinese.</p>
- <p class="risk">Two iPhones at once is experimental. Both short tests failed with left-channel buffer underruns and possible dropouts. The two-hour test was skipped.</p>
+ <p class="risk"><strong>Two iPhones at once</strong><br>Dual iPhone input is experimental. Both short tests failed with left-channel buffer underruns and possible dropouts. The two-hour test was skipped.</p>
+ <button class="copy cta" type="button" hidden>Copy link for Mac</button>
  <a class="cta zip" href="https://github.com/XilaiWang/DuoEar/releases/download/v0.23.3-beta.1/DuoEar-0.23.3-macOS-arm64.zip"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Mac beta · 1.6 MB</a>
  <p>Unzip and drag DuoEar to Applications. <a href="https://github.com/XilaiWang/DuoEar/releases/tag/v0.23.3-beta.1">Release notes and checksums</a></p></div>
 </section>
-<section class="bound faq"><h2>Questions</h2><div><details><summary>Does the demo use my own audio?</summary><div class="answer">No. The page only plays two sample sounds. It does not record, inspect devices or change system settings. The demo stops after one minute or when the tab is hidden. Use stereo headphones with mono audio off. Tab to each card and press Enter to pair a source and an ear. Press Esc to stop.</div></details>
+<section class="bound faq"><h2>Questions</h2><div><details><summary>What does the comparison simulate?</summary><div class="answer">We use the same two effects, playback position and levels to simulate both sounds in both ears, or one source at a time. DuoEar lets you move just one sound to one side. If you choose Mix in both modes they sound the same. The demo does not switch Bluetooth devices or test latency, calls or compatibility.</div></details>
+<details><summary>Does the demo use my own audio?</summary><div class="answer">No. The page plays locally synthesized effects only when you ask. It does not record, inspect devices or change system settings. The demo stops after one minute or when the tab is hidden. Use stereo headphones with mono audio off. Tab to each card and press Enter to pair a source and an ear. Press Esc to stop.</div></details>
 <details><summary>Do I need AirPods or an iPhone app?</summary><div class="answer">Select Bluetooth headphones with two output channels on the Mac. This build was tested with AirPods Pro. Other models have not been individually verified. No iPhone app is required. Keep the USB data cable attached for phone playback. You can also use two Mac apps without a phone.</div></details>
 <details><summary>Do I pair each earbud separately?</summary><div class="answer">Pair your headphones with the Mac as usual. DuoEar mixes the left and right channels on the Mac. iPhone audio reaches the Mac over a USB data cable.</div></details><details><summary>Can I split browser tabs or phone calls?</summary><div class="answer">Choose two separate apps. Tabs in one browser share the same source. Safari uses the full Mac mix. Calls can follow their own audio routes, so phone call audio over USB is not guaranteed.</div></details><details><summary>Why does the app need audio permissions?</summary><div class="answer">Mac playback needs system audio recording access. macOS treats wired phone audio as an input, so it requires microphone permission. DuoEar processes audio locally without saving or uploading recordings.</div></details><details><summary>Does cutting a cable or closing the window stop capture?</summary><div class="answer">Muting and cutting cables only change what you hear. Choosing to continue in the menu bar keeps capture active. Pause the players before stopping capture. Strict protection keeps built-in speakers muted after exit and does not cover external speakers.</div></details><details><summary>How do I install and verify the app?</summary><div class="answer">Unzip the download in Finder and move DuoEar into Applications before opening it. Quit and back up an older copy before upgrading. In Terminal, go to the download folder and check the archive. Stop if verification fails.<code>shasum -a 256 DuoEar-0.23.3-macOS-arm64.zip</code><code>0143d8a57c0a8f32396f90f6ed790cc374de029f5428063d8d160955160841b1</code><a href="https://github.com/XilaiWang/DuoEar/releases/download/v0.23.3-beta.1/SHA256SUMS">SHA256SUMS</a></div></details></div></section>
+<aside id="dock" hidden aria-label="Demo playback"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/></svg><a href="#listen" id="dockName"></a><button id="dockStop" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5" fill="currentColor" stroke="none"/></svg>Stop demo</button></aside>
 </main>
 <footer><div class="bound"><b>DuoEar</b><a href="https://github.com/XilaiWang/DuoEar/blob/main/docs/PRIVACY.md">Privacy</a><a href="https://github.com/XilaiWang/DuoEar/blob/main/LICENSE">License</a><a href="https://github.com/XilaiWang/DuoEar/issues/new/choose">Feedback</a><a href="https://github.com/XilaiWang/DuoEar/security/advisories/new">Private security report</a></div></footer></body></html>

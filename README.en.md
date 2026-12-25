@@ -1,25 +1,39 @@
 [简体中文](README.md) · **English**
 
-# DuoEar · Two devices. One pair of earbuds.
-
-**Hear your Mac in your left ear and your iPhone in your right, at the same time.** Drag a cable to hear either source in stereo, or mix both and set their volumes separately.
-
-**[Put on headphones and try it](https://xilaiwang.github.io/DuoEar/en.html#listen)** · [Check compatibility and download](https://xilaiwang.github.io/DuoEar/en.html#download)
-
-Turn the volume down and press **Play demo**. Hear **chimes on the left and waves on the right**. Swap sides or swipe across one cable to cut it. No installation or audio capture.
+<h1 align="center"><img src="docs/images/duoear.png" width="52" align="absmiddle" alt=""> DuoEar</h1>
 
 <p align="center">
-  <a href="https://xilaiwang.github.io/DuoEar/en.html#listen"><img src="docs/images/routing.gif" width="540" alt="The DuoEar app interface with simulated devices and pointer movements. Click to open the interactive audio demo."></a>
+  <strong>One pair of headphones. Mac on the left, iPhone on the right.</strong><br>
+  Two Mac apps? Keep one in stereo and the other low in your right ear.
 </p>
 
-Pair your Bluetooth headphones with your Mac. To add your iPhone, connect it to the Mac with **one USB data cable**, enable USB audio and leave it plugged in. Nothing to install on the phone. **Two Mac apps work without a phone or cable.**
+<p align="center">
+  <a href="https://xilaiwang.github.io/DuoEar/en.html#listen"><img src="docs/images/listen-en.svg" width="124" alt="Try the audio demo"></a>
+  <a href="https://xilaiwang.github.io/DuoEar/en.html#download"><img src="docs/images/download-en.svg" width="168" alt="Check Mac compatibility and download"></a>
+</p>
 
-## What would you put in the other ear?
+<p align="center">
+  Turn the volume down. Tap the animation to hear chimes and waves.<br>
+  <a href="https://xilaiwang.github.io/DuoEar/en.html#listen"><img src="docs/images/routing.gif" width="520" alt="DuoEar interface with simulated devices and pointer movements. Tap to try the audio demo."></a>
+</p>
 
-- **A classmate sends a clip during a live lecture.** You’re in the library. Keep the lecture on the left and play the clip on the right without switching your earbuds between devices.
-- **Your game starts before the stream ends.** Keep your iPhone game in stereo and send quiet commentary from your Mac to one ear. USB and Bluetooth can add latency. Try it before playing a game where timing matters.
-- **Two matches kick off at once.** Keep the one you’re watching in stereo. Send the other to your right ear at a lower volume and glance over when the crowd roars. Use two separate apps. Tabs in one browser share a source.
-- **Two people on a train, one pair of earbuds.** Take the left for a movie on your Mac and offer the right for a podcast on your iPhone. Each ear gets both channels of its own source mixed down to mono. Pause other audio before sharing.
+## My Mac plays both apps. Why use DuoEar?
+
+If you’re happy hearing music and video mixed together, **your Mac already does the job**. You can also use one earbud for your phone and play your Mac through its speakers, though anyone nearby will hear them too.
+
+Following two matches? Turning one down still leaves its commentary in both ears. DuoEar lets you **send each match to the left, right or both ears and set its volume separately**. Choose both ears to keep stereo. For one ear, DuoEar combines the two channels.
+
+**Pair your Bluetooth headphones with your Mac.** The Mac handles both ears. Two Mac apps work without a phone. To add an iPhone, connect it to the Mac with a **USB data cable**, enable USB audio and leave it plugged in. No iPhone app or Bluetooth multipoint required.
+
+## Five ways to try it
+
+[Compare Standard playback with DuoEar](https://xilaiwang.github.io/DuoEar/en.html#listen). The demo generates sample sounds in your browser. It needs no installation and never captures your audio.
+
+- **Lecture and video** · In the library, keep the lecture on your Mac in your left ear. Play a clip from your iPhone in your right.
+- **Game and livestream** · Keep your iPhone game in stereo so you can tell where footsteps are coming from. Send quiet commentary from your Mac to your left ear. USB and Bluetooth can add latency.
+- **Two matches** · Keep the main match in stereo and the other low in your right ear. Glance over when the action picks up. Choose two separate Mac apps. Tabs in one browser share a source.
+- **Share a pair** · On a train, take one earbud for your movie and give the other to a friend for their podcast. Pause other players first. Some apps can play directly.
+- **Focus time** · Hear rain in both ears and a quiet message alert on the right. Choose a chat app that plays its own alerts and appears as a separate source. System notifications may bypass it.
 
 ## Download for Mac
 
@@ -31,13 +45,15 @@ For split listening, use stereo Bluetooth headphones. AirPods are optional. We t
 
 **[Download DuoEar 0.23.3 Beta for free · ZIP](https://github.com/XilaiWang/DuoEar/releases/download/v0.23.3-beta.1/DuoEar-0.23.3-macOS-arm64.zip)** · [Checksums](https://github.com/XilaiWang/DuoEar/releases/download/v0.23.3-beta.1/SHA256SUMS) · [Install or update](docs/QUICKSTART.md)
 
-[Build 46](https://github.com/XilaiWang/DuoEar/releases/tag/v0.23.3-beta.1), about 1.6 MB. Signed with Developer ID and notarized by Apple. Chinese interface with an English guide. Verify the ZIP, unzip it in Finder and drag DuoEar to Applications.
+[Build 46](https://github.com/XilaiWang/DuoEar/releases/tag/v0.23.3-beta.1), about 1.6 MB. Signed with Developer ID and notarized by Apple. Chinese interface with an English guide. Verify the ZIP, unzip it in Finder and drag DuoEar to Applications. On your phone? [Copy the download page link](https://xilaiwang.github.io/DuoEar/en.html#download) to open on your Mac later.
 
 ## Does it record what I hear?
 
 DuoEar processes audio on your Mac without saving or uploading recordings. It needs system audio recording permission for Mac playback. Adding an iPhone requires microphone permission to read USB audio.
 
-Muting, cutting cables or closing the window can leave capture running. Pause your players and choose **停止采集** or **停止采集与分流** (Stop capture). Strict protection mutes built-in speakers and leaves them muted after quitting. It doesn’t cover external speakers or other apps playing directly. [Privacy and permissions](docs/PRIVACY.md)
+Muting, cutting cables or closing the window can leave capture running. Pause your players and choose **停止采集** or **停止采集与分流** (Stop capture).
+
+**Switching devices or stopping routing can send audio back to speakers.** Strict protection mutes built-in speakers and leaves them muted after quitting. It doesn’t cover external speakers, displays, phones or other apps playing directly. [Privacy and permissions](docs/PRIVACY.md)
 
 [Illustrated setup](docs/USAGE.en.md) · [English guide](docs/QUICKSTART.md) · [Troubleshooting](SUPPORT.md) · [Feedback](https://github.com/XilaiWang/DuoEar/issues/new/choose) · [Private security reports](SECURITY.md)
 

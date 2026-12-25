@@ -1,86 +1,213 @@
-/* Local stereo preview. No microphone, network or device enumeration. */
+/* Ear-by-ear listening demo. Only synthesized samples enter the graph. */
 (() => {
   'use strict';
-  const $ = s => document.querySelector(s);
-  const all = s => [...document.querySelectorAll(s)];
-  const en = document.documentElement.lang === 'en';
-  const t = (zh, english) => en ? english : zh;
-  const demo = $('#listen'), board = $('#board'), hint = $('#hint');
-  const pads = all('.pad'), cards = all('.card');
-  const labels = t(['风铃','海浪'],['Chimes','Waves']);
-  const levels = all('input[type=range]'), mutes = all('.mute');
-  const play = $('#play'), playLabel = play.querySelector('span');
-  const normal = hint.textContent;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const canvas = $('#wires'), pen = canvas.getContext('2d');
-  const pressed = (node, bool) => node.setAttribute('aria-pressed',String(bool));
-  const full = [0,1,2,3];
-  const bit = i => 1 << i;
-  const box = n => n.getBoundingClientRect();
-  let mask = 9, selected = -1, chosenPoint, history = [], anchors = {};
-  let graph, context, buffers, intent = false, generation = 0, timer, cleanup;
-  const silenced = [false,false];
-  const gains = () => levels.map((l,i) => silenced[i] ? 0 : +l.value/100);
-  let notice = '', noticeTimer, errorMessage = '';
+  const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+  const en=document.documentElement.lang==='en', t=(zh,english)=>en?english:zh;
+  const demo=$('#listen'), board=$('#board'), hint=$('#hint'), sceneMenu=$('#scene');
+  const pads=all('.pad'), cards=all('.card'), levels=all('input[type=range]'), mutes=all('.mute');
+  const play=$('#play'), playLabel=play.querySelector('span'), dock=$('#dock');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas=$('#wires'), pen=canvas.getContext('2d');
+  const pressed=(node,bool)=>node.setAttribute('aria-pressed',String(bool));
+  const full=[0,1,2,3], bit=i=>1<<i, box=n=>n.getBoundingClientRect();
+  // Each preset owns its edits and Undo history. Comparing never overwrites them.
+  const scenes=[
+    [9,[48,48],['Mac','iPhone'],t(['风铃','海浪'],['Chimes','Waves'])],
+    [9,[47,32],t(['直播课','视频'],['Class','Clip']),t(['粉笔','鸟鸣'],['Chalk','Birds'])],
+    [13,[25,46],t(['赛事直播','游戏'],['Stream','Game']),t(['欢呼','脚步'],['Cheers','Steps'])],
+    [11,[45,24],t(['足球应用','篮球应用'],['Match A','Match B']),t(['哨声','运球'],['Whistle','Dribbles'])],
+    [9,[40,40],t(['电影','播客'],['Movie','Podcast']),t(['列车','炉火'],['Train','Fire'])],
+    [11,[44,25],t(['白噪音','聊天应用'],['Focus','Chat']),t(['雨声','轻敲'],['Rain','Taps'])]
+  ].map(([initial,volumes,names,labels])=>({initial,volumes,names,labels,mask:initial,anchors:{},history:[]}));
+  let index=0, scene=scenes[0], standard=false, mask=9, anchors={}, history=scene.history;
+  let selected=-1, chosenPoint, graph, context, intent=false, generation=0, timer, cleanup;
+  const cache=new Map(), silenced=[false,false], userLimits=[100,100];
+  const gains=()=>levels.map((l,i)=>silenced[i]?0:+l.value/100);
+  const muted=i=>silenced[i] || +levels[i].value===0;
+  const active=i=>!!(mask & (3<<(2*i))) && !muted(i);
+
+  const sceneName=()=>sceneMenu.options[index].textContent;
+  const isApp=()=>[3,5].includes(index);
+  const isTouch=()=>matchMedia('(pointer: coarse)').matches;
+  let notice='', noticeTimer, errorMessage='', tutorial=0, coachTimer, cueTimer, guided=true;
+  const simpleHint=()=>isTouch()?t('点音源再点耳朵接线，横划剪线','Tap a source and an ear. Swipe sideways to cut.'):
+    t('拖线或点两张卡接线 · 轻点拨动 · 划过剪断','Drag or tap two cards. Tap a wire to pluck, swipe to cut.');
+  function signal(node,kind='prompt') {
+    if (motion.matches || !node) return;
+    node.classList.remove(kind);
+    requestAnimationFrame(()=>node.classList.add(kind));
+  }
+  function finishCoach() {
+    clearTimeout(coachTimer); clearTimeout(cueTimer);
+    guided=false;
+    all('.prompt,.light').forEach(node=>node.classList.remove('prompt','light'));
+  }
+  function graduate() {
+    finishCoach();
+    if(intent) document.body.classList.add('experienced');
+  }
+  function coach() {
+    if (!guided || index!==0 || standard || mask!==9 || !active(0) || !active(1)) return;
+    tutorial=1;
+    for(const p of pads.slice(2)) signal(p,'light');
+    tip();
+    coachTimer=setTimeout(()=>{
+      if(!guided || !intent) return;
+      tutorial=2;
+      signal($('#swap'));tip();
+      cueTimer=setTimeout(()=>{graduate();tip();},9000);
+    },3000);
+  }
+  function message() {
+    if (errorMessage) return errorMessage;
+    if (selected>=0) return selected<2?t('再点左耳或右耳，接通或断开','Choose an ear to connect or disconnect.'):
+      t('再点一个音源，接通或断开','Choose a source to connect or disconnect.');
+    if (!mask) return t('点音源再点耳机，或撤销剪线','Tap a source and an ear, or undo.');
+    if (![0,1].some(active)) return t('当前无声，请调高已接音源或解除静音','Raise a connected source or unmute it.');
+    if (notice) return notice;
+    if ([0,1].some(i=>muted(i) && mask & (3<<(2*i)))) return t('静音或零音量的线路已变淡，接法仍保留','Silent wires are dimmed. Your routing is saved.');
+    if(standard && index===3 && mask===15 && scene.mask===11)
+      return t('点 DuoEar，听左耳的运球声消失。','Select DuoEar. The dribbles will leave your left ear.');
+    if (standard) return mask===15 ?
+      (scene.mask===15?t('与 DuoEar 双耳混音相同。试试只听一路。','Same as DuoEar Mix. Try one source alone.'):
+       t('两路都在双耳。切回 DuoEar，听听哪边少了一路。','Both ears get both sounds. Switch back to hear the difference.')):
+      t('双耳只听一路。切回 DuoEar 可同时听两路。','One source in both ears. Switch back to DuoEar.');
+    if (intent && guided) {
+      if(tutorial===1) return t('左耳风铃，右耳海浪。听出来了吗？','Chimes on the left, waves on the right.');
+      if(tutorial===2) return t('试试「交换」，听海浪移到左耳','Try Swap. Listen for waves on the left.');
+      if(tutorial===3) return t('点「混音」，让双耳同时听到两种声音','Try Mix to hear both sounds in both ears.');
+    }
+    if(index!==0 && mask===scene.initial) return [
+      '',t('左耳听课，右耳听视频。手机需 USB 接入。','Class left, clip right. The phone uses USB.'),
+      t('游戏留在双耳，直播只在左耳','Game in both ears. Stream on the left.'),
+      t('两个 Mac 应用。哨声在双耳，运球只在右耳。','Two Mac apps. Whistle in both ears, dribbles on the right.'),
+      t('一人听电影，一人听播客。各自调音量。','One earbud each. Adjust the two volumes separately.'),
+      t('两个 Mac 应用。雨声在双耳，提醒只在右耳。','Two Mac apps. Rain in both ears, chat on the right.')
+    ][index];
+    if(!intent && guided) return t('左耳风铃，右耳海浪。点「开始试听」','Chimes left, waves right. Press Play demo.');
+    return simpleHint();
+  }
   function tip() {
-    hint.textContent = selected >= 0 ?
-      (selected < 2 ? t('再点左耳或右耳，接通或断开','Choose an ear to connect or disconnect.') :
-        t('再点 Mac 或 iPhone，接通或断开','Choose a source to connect or disconnect.')) :
-      errorMessage || notice || (!mask ? t('点音源再点耳机，或撤销剪线','Tap a source and an ear, or undo.') :
-        (intent && !gains().some((g,i) => g && (mask & (3 << (2*i)))) ?
-          t('没有可听的线路，请调高音量或解除静音','Raise a connected source or unmute it.') : normal));
+    const msg=message();
+    if(hint.textContent!==msg) hint.textContent=msg;
+    hint.toggleAttribute('data-error',!!errorMessage);
   }
-  function say(message) {
-    notice=message;
-    clearTimeout(noticeTimer);
-    noticeTimer=setTimeout(() => {notice='';tip();},1800);
+  function say(text,ms=3300) {
+    notice=text;clearTimeout(noticeTimer);
+    if (text) noticeTimer=setTimeout(()=>{notice='';tip();},ms);
     tip();
   }
-  function select(i,point) {
-    selected=i;
-    chosenPoint=point;
-    pads.forEach((pad,n) => {
-      pressed(pad,n===selected);
-      cards[n].classList.toggle('selected',n===selected);
+  function select(i,pt) {
+    selected=i; chosenPoint=pt;
+    pads.forEach((pad,n)=>{pressed(pad,n===i); cards[n].classList.toggle('selected',n===i);});
+    tip();
+  }
+  const icons=[
+    '<circle cx="24" cy="24" r="16"/><path d="m24 16 7 5-3 8h-8l-3-8zM24 16V8m7 13 8-2m-11 10 6 7m-14-7-6 7m3-15-8-2"/>',
+    '<circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8v32M13 12c9 7 9 17 0 24M35 12c-9 7-9 17 0 24"/>',
+    '<path d="M15 28a7 7 0 0 1 0-14 10 10 0 0 1 19 2 6 6 0 0 1-1 12zM17 33l-2 4m10-4-2 4m10-4-2 4"/>',
+    '<path d="M37 27a6 6 0 0 1-6 6H19l-8 5v-9a6 6 0 0 1-2-5v-7a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6zM17 20h12m-12 5h7"/>'
+  ];
+  function setLabels() {
+    sceneMenu.value=String(index);
+    scene.names.forEach((name,i)=>{
+      const pad=pads[i], icon=pad.querySelector('.appicon'), graphic=pad.querySelector('img');
+      graphic.hidden=isApp();icon.hidden=!isApp();
+      if (isApp()) icon.innerHTML='<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" stroke="white"><rect width="48" height="48" rx="13" stroke="none" fill="currentColor"/>'+icons[(index===5?2:0)+i]+'</svg>';
+      pad.querySelector('strong').textContent=name;
+      pad.querySelector('small').textContent=scene.labels[i];
+      pad.setAttribute('aria-label',name+' · '+scene.labels[i]);
+      mutes[i].setAttribute('aria-label',t('静音 ','Mute ')+name);
+      levels[i].setAttribute('aria-label',name+t('音量',' volume'));
+      $('#only'+i).textContent=t('只听','Only ')+scene.labels[i];
     });
-    tip();
+    $('#dockName').textContent=t('试听中 · ','Playing · ')+sceneName();
+    demo.dataset.scene=String(index);
+  }
+  const bars=all('.bars');
+  let energyFrame=0, lastRead=0, visible=true;
+  const power=[0,0];
+  function meter(now) {
+    energyFrame=0;
+    if(!graph || !visible || motion.matches || document.hidden) return;
+    if (now-lastRead>=62) {
+      const rms=graph.meter();
+      bars.forEach((bar,i)=>{
+        const next=active(i)?Math.min(1,Math.sqrt(rms[i]*gains()[i]*9)):0;
+        power[i]=next>power[i]?next:power[i]*.6+next*.4;
+        bar.style.setProperty('--power',power[i].toFixed(2));
+      });
+      lastRead=now;
+      schedule();
+    }
+    energyFrame=requestAnimationFrame(meter);
+  }
+  function startMeter() {
+    if(!energyFrame && visible && graph && !motion.matches) energyFrame=requestAnimationFrame(meter);
+  }
+  function syncDock() {
+    const r=box(play), viewport=window.visualViewport;
+    const top=viewport?.offsetTop || 0;
+    const bottom=top+(viewport?.height || window.innerHeight);
+    dock.hidden=!intent || (r.top>=top && r.bottom<=bottom);
   }
   function update() {
-    const g = gains();
     demo.dataset.mask=String(mask);
-    pressed($('#split'),mask===9);
-    pressed($('#mix'),mask===15);
+    demo.dataset.mode=standard?'normal':'duo';
+    pressed($('#normal'),standard); pressed($('#duo'),!standard);
+    $('.toolbar h2').textContent=standard?t('模拟播放','Simulation'):t('音频连线','Routing');
+    $('.toolbar .tools').hidden=standard;$('.standard').hidden=!standard;
+    pressed($('#together'),mask===15);
+    pressed($('#only0'),mask===3);pressed($('#only1'),mask===12);
+    pressed($('#split'),mask===9);pressed($('#mix'),mask===15);
     $('#undo').disabled=!history.length;
-    $('#swap').disabled= !mask || ((mask&5)<<1)===(mask&10);
-    const names = [0,1].map(side => {
-      const cues = labels.filter((_,i) => mask & bit(i*2+side));
-      const title = cues.length===2 ? t('风铃 + 海浪','Both') : cues[0] || t('未接线','Off');
+    $('#swap').disabled=!mask || ((mask&5)<<1)===(mask&10);
+    board.toggleAttribute('data-fixed',standard);
+    pads.forEach(p=>{p.setAttribute('aria-disabled',String(standard));p.tabIndex=standard?-1:0;});
+    const names=[0,1].map(side=>{
+      const connected=[0,1].filter(i=>mask&bit(i*2+side));
+      const audible=connected.filter(i=>!muted(i));
+      const title=!connected.length?t('未接线','Off'):!audible.length?t('已静音','Silent'):
+        audible.map(i=>scene.labels[i]).join(' + ');
       const ear=pads[side+2];
-      ear.toggleAttribute('data-empty', !cues.length);
+      ear.toggleAttribute('data-empty',!connected.length);
+      ear.toggleAttribute('data-muted',!!connected.length&&!audible.length);
       ear.querySelector('small').textContent=title;
       return ear.querySelector('strong').textContent+' '+title;
     });
-    levels.forEach((l,i) => {
+    levels.forEach((l,i)=>{
       l.style.setProperty('--val',l.value+'%');
-      l.nextElementSibling.textContent=l.value+'%';
+      l.nextElementSibling.textContent=silenced[i]?t('静音','Muted'):l.value+'%';
       pressed(mutes[i],silenced[i]);
-      cards[i].classList.toggle('active',!!graph && !!g[i] && !!(mask & (3 << (2*i))));
+      cards[i].classList.toggle('silent',muted(i));
+      cards[i].classList.toggle('active',!!graph && active(i));
     });
-    if (graph) graph.set(g,mask);
+    if (graph) graph.set(gains(),mask);
     play.classList.toggle('playing',intent);
-    playLabel.textContent=intent ? t('停止试听','Stop demo') : t('开始试听','Play demo');
+    if(intent)play.classList.remove('prompt');
+    playLabel.textContent=intent?t('停止试听','Stop demo'):t('开始试听','Play demo');
     $('#status').textContent=(intent?t('试听中','Playing'):t('已停止','Stopped'))+' · '+names.join(' · ');
-    tip();
+    tip();syncDock();startMeter();schedule();
+  }
+  function launchGraph() {
+    if(!cache.has(index)) cache.set(index,window.DuoSound.samples(context,index));
+    const next=window.DuoSound.build(context,cache.get(index),gains(),mask);
+    if(graph) graph.stop();
+    graph=next;
+    graph.start();
   }
   function stop(immediate=false) {
     generation++;
+    if (intent) finishCoach();
     intent=false;
     clearTimeout(timer);
     if (graph) {graph.stop();graph=null;}
+    if (energyFrame) cancelAnimationFrame(energyFrame);
+    energyFrame=0;
     const ctx=context;
     const dispose=() => {
       if (ctx && ctx===context && !intent) {
-        context=null;buffers=null;
+        context=null;cache.clear();
         if (ctx.state!=='closed') ctx.close().catch(()=>{});
       }
     };
@@ -109,11 +236,11 @@
         }
       },5000);
       await ctx.resume();
-      if (!intent || id!==generation || document.hidden) return;
+      if (!intent || id!==generation) return;
+      if (document.hidden) {stop(true);return;}
       clearTimeout(timer);
-      if (!buffers) buffers=window.DuoSound.samples(ctx);
-      graph=window.DuoSound.build(ctx,buffers,gains(),mask);
-      graph.start();
+      launchGraph();
+      coach();
       timer=setTimeout(() => {stop();say(t('已试听一分钟，点按可继续','One minute up. Press play to resume.'));},60000);
       update();
     } catch (_) {
@@ -127,11 +254,6 @@
   play.addEventListener('click',()=>intent ? stop() : start());
   document.addEventListener('visibilitychange',()=>{if(document.hidden) stop(true);});
   window.addEventListener('pagehide',()=>stop(true));
-  levels.forEach((l,i) => {
-    l.addEventListener('input',()=>{silenced[i]=false;update();});
-    mutes[i].addEventListener('click',()=>{silenced[i]=!silenced[i];update();});
-  });
-
   // Cable ends are measured on the two inward edges, in fractions of each card.
   let rects=[], scale=1, width=0, height=0, drag=null, frame=0;
   const animation = new Map(), cuts=[];
@@ -145,7 +267,8 @@
     rects=cards.map(c => {
       const s=box(c);return {x:s.left-r.left,y:s.top-r.top,w:s.width,h:s.height};
     });
-    draw(performance.now());
+    draw(performance.now());syncDock();
+    demo.style.scrollMarginTop=(innerWidth<=950?Math.min(250,Math.max(10,innerHeight-demo.offsetHeight-20),box(demo).top+scrollY):28)+'px';
   }
   function point(e) {
     const b=box(board);return {x:e.clientX-b.left,y:e.clientY-b.top};
@@ -198,7 +321,7 @@
     for (let i=1;i<points.length;i++) pen.lineTo(points[i].x,points[i].y);
     const line=(w,color)=>{pen.lineWidth=w;pen.strokeStyle=color;pen.stroke();};
     pen.shadowColor='rgba(15,40,72,.22)';pen.shadowBlur=3*scale;pen.shadowOffsetY=1.4*scale;
-    line(5.4,preview?'#699ce5':'#a2afbf');
+    line(5.4,preview?'#699ce5':'#93a3b8');
     pen.shadowColor='transparent';line(4.3,'#e7ebf0');line(2.6,'#fff');
     pen.beginPath();pen.lineWidth=.62;pen.strokeStyle='#c3ccd7';
     let along=0;
@@ -219,7 +342,24 @@
   function draw(now) {
     pen.clearRect(0,0,width,height);
     if (motion.matches) {animation.clear();cuts.length=0;}
-    for(const i of full) if(mask&bit(i)) stroke(wire(i,now));
+    for(const i of full) if(mask&bit(i)) {
+      const points=wire(i,now);
+      const silent=muted(i>>1);
+      stroke(points,silent ? .26:1);
+      if (graph && !silent && !motion.matches && visible) {
+        const start=Math.floor((now*.012+i*7)%55)-6;
+        const end=Math.min(48,start+8);
+        if (end>0 && start<48) {
+          pen.save();
+          pen.lineCap='round';pen.lineWidth=2.25;
+          pen.strokeStyle=i<2?'#427dd4':'#2a9e88';
+          pen.globalAlpha=.27*power[i>>1];
+          pen.beginPath();
+          for(let k=Math.max(0,start);k<=end;k++) pen.lineTo(points[k].x,points[k].y);
+          pen.stroke();pen.restore();
+        }
+      }
+    }
     for(let j=cuts.length-1;j>=0;j--) {
       const cut=cuts[j],t=clip((now-cut.start)/310,0,1);
       if (t>=1) {cuts.splice(j,1);continue;}
@@ -242,9 +382,9 @@
     if (!motion.matches) animation.set(i,{start:performance.now(),force});
     schedule();
   }
-  function change(next,ends={},cut=null,back=false) {
+  function change(next,ends={},cut=null,back=false,force=false) {
     select(-1);
-    if (next===mask && JSON.stringify(ends)===JSON.stringify(anchors)) return;
+    if (!force && next===mask && JSON.stringify(ends)===JSON.stringify(anchors)) return;
     if (!back) {
       history.push({mask,anchors});
       if(history.length>60) history.shift();
@@ -260,9 +400,12 @@
       } else if ((next&bit(i)) && (!(mask&bit(i)) || ends[i]!==anchors[i])) pluck(i,i%2===0?28:-28);
     }
     mask=next;anchors=ends;
+    if (!standard) Object.assign(scene,{mask,anchors});
     update();schedule();
   }
   function undo() {
+    if (standard) return;
+    graduate();
     const last=history.pop();
     if (last) change(last.mask,last.anchors,null,true);
   }
@@ -277,13 +420,89 @@
     }
   }
   function choose(i,p) {
+    if(standard)return;
+    graduate();say('');
     if(selected<0 || (i<2)===(selected<2)) select(selected===i?-1:i,p);
     else connect(selected,i,chosenPoint,p);
   }
-  $('#split').onclick=()=>change(9);
-  $('#mix').onclick=()=>change(15);
-  $('#swap').onclick=()=>change(((mask&5)<<1)|((mask&10)>>1));
+  // Call change with back=true for a temporary preview, never writing the undo stack.
+  function compare(next) {
+    cancel();graduate();say('');
+    if (next) {
+      if(!standard && scene.mask===15) say(t('当前正是双耳混音。试试只听其中一路。','Already mixed. Try a single source.'));
+      standard=true;
+      change(next,{},null,true,true);
+    } else {
+      standard=false;
+      change(scene.mask,scene.anchors,null,true,true);
+    }
+    renew();
+  }
+  function renew() {
+    if(motion.matches)return;
+    demo.classList.remove('renew');
+    requestAnimationFrame(()=>demo.classList.add('renew'));
+  }
+  function chooseScene(n,reset=false) {
+    if (!Number.isInteger(n) || !scenes[n]) return;
+    cancel();graduate();say('');
+    const replaced=n!==index;
+    scene=scenes[n];index=n;history=scene.history;
+    if(reset && (scene.mask!==scene.initial || Object.keys(scene.anchors).length)) {
+      history.push({mask:scene.mask,anchors:scene.anchors});
+      scene.mask=scene.initial;scene.anchors={};
+    }
+    if (reset) standard=false;
+    levels.forEach((l,i)=>{l.value=String(Math.min(scene.volumes[i],userLimits[i]));});
+    setLabels();
+    // Keep the outgoing graph unmodified until the next buffers are ready.
+    const old=graph;
+    if (replaced) graph=null;
+    change(standard?15:scene.mask,standard?{}:scene.anchors,null,true,true);
+    if(replaced && old) {
+      graph=old;
+      try {launchGraph();}
+      catch (_) {stop(true);errorMessage=t('未能切换声音，请重试','Could not switch samples. Please retry.');}
+      update();
+    }
+    if(n) story(n-1);
+    renew();
+  }
+  sceneMenu.onchange=()=>chooseScene(Number(sceneMenu.value));
+  $('#normal').onclick=()=>{if(!standard)compare(15);};
+  $('#duo').onclick=()=>{if(standard)compare(0);};
+  $('#together').onclick=()=>compare(15);
+  $('#only0').onclick=()=>compare(mask===3?15:3);
+  $('#only1').onclick=()=>compare(mask===12?15:12);
+  $('#split').onclick=()=>{if(!standard){graduate();say('');change(9);}};
+  $('#mix').onclick=()=>{
+    if (standard)return;
+    const guide=guided && intent;
+    graduate();say('');change(15);
+    if (guide) {
+      say(t('两路都在双耳了。试试划断一根线。','Both in both ears. Swipe across a wire to cut it.'),4500);
+      if (!motion.matches) pluck(1,42);
+    }
+  };
+  $('#swap').onclick=()=>{
+    if (standard)return;
+    if(guided && intent && tutorial<=2) {
+      clearTimeout(coachTimer);clearTimeout(cueTimer);
+      $('#swap').classList.remove('prompt');
+      tutorial=3;signal($('#mix'));
+      cueTimer=setTimeout(()=>{graduate();tip();},7500);
+    } else graduate();
+    say('');
+    change(((mask&5)<<1)|((mask&10)>>1));
+  };
   $('#undo').onclick=undo;
+  levels.forEach((l,i)=>{
+    l.addEventListener('input',()=>{
+      graduate();say('');
+      userLimits[i]=+l.value;update();
+    });
+    mutes[i].addEventListener('click',()=>{graduate();say('');silenced[i]=!silenced[i];update();});
+  });
   const side=(a,b,p)=>(p.x-a.x)*(b.y-a.y)-(p.y-a.y)*(b.x-a.x);
   function cross(a,b,c,d) {
     if(Math.max(a.x,b.x)<Math.min(c.x,d.x)||Math.max(a.y,b.y)<Math.min(c.y,d.y)
@@ -301,7 +520,7 @@
       }
     }
     if(next!==mask) {
-      change(next,ends,cut,d.didCut);
+      graduate();say('');change(next,ends,cut,d.didCut);
       d.didCut=true;
     }
   }
@@ -315,8 +534,15 @@
   }
   function move(p) {
     const d=drag;
-    if (!d.moved && distance(p,d.start)<6) return;
-    if (!d.moved) select(-1);
+    if (d.touch) {
+      const dx=Math.abs(p.x-d.start.x),dy=Math.abs(p.y-d.start.y);
+      if (d.scroll) return;
+      if (!d.moved && dy>7 && dy>=dx*.75) {d.scroll=true;return;}
+      if (d.i>=0) {if (Math.max(dx,dy)>10) d.scroll=true;return;}
+      if (!d.moved && (dx<18 || dx<1.65*dy)) return;
+      if (dy>dx*.8) {d.scroll=true;return;}
+    } else if (!d.moved && distance(p,d.start)<6) return;
+    if (!d.moved) {select(-1);graduate();tip();}
     d.moved=true;
     if (d.i===-1) swipe(d.p,p);
     else {
@@ -327,10 +553,13 @@
     d.p=p;
   }
   board.addEventListener('pointerdown',e=>{
-    if (e.button!==0 || drag || e.target.closest('input,.mute')) return;
-    if (!e.target.closest('.pad')) board.focus({preventScroll:true});
+    if (e.pointerType==='touch' && drag && e.pointerId!==drag.id) {cancel();return;}
+    if (standard || e.button!==0 || drag || e.target.closest('input,.mute')) return;
+    if (e.pointerType!=='touch' && !e.target.closest('.pad')) board.focus({preventScroll:true});
     const p=point(e);
-    drag={id:e.pointerId,i:at(p),start:p,p,moved:false,didCut:false};
+    const rim=e.target.closest('.rim');
+    const i=rim?cards.indexOf(rim.closest('.card')):at(p);
+    drag={id:e.pointerId,i,touch:e.pointerType==='touch' && !rim,start:p,p,moved:false,didCut:false};
     board.setPointerCapture(e.pointerId);
   });
   board.addEventListener('pointermove',e=>{
@@ -342,6 +571,7 @@
     move(p);
     const d=drag;
     cancel();
+    if (d.scroll) return;
     if (d.moved) {
       const j=at(p);
       if(d.i>=0 && j>=0 && (d.i<2)!==(j<2)) connect(d.i,j,d.start,p,true);
@@ -363,10 +593,16 @@
     }
   });
   window.addEventListener('blur',cancel);
+  window.addEventListener('scroll',syncDock,{passive:true});
+  $('#dockStop').onclick=()=>stop();
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;startMeter();}).observe(board);
+  }
+  if(motion.addEventListener) motion.addEventListener('change',()=>{startMeter();schedule();});
   window.addEventListener('resize',resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(board);
   board.tabIndex=-1;
-  update(); resize();
+  setLabels();update();resize();
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
   const tabs=all('.tabs button');
   function story(i) {
@@ -377,11 +613,75 @@
   }
   tabs.forEach((b,i)=>b.onclick=()=>story(i));
   story(0);
+  if(window.visualViewport) {
+    window.visualViewport.addEventListener('scroll',syncDock,{passive:true});
+    window.visualViewport.addEventListener('resize',syncDock,{passive:true});
+  }
+  if(window.IntersectionObserver) new IntersectionObserver(syncDock,{threshold:[0,1]}).observe(play);
+  // An intentional drag can start on the inner rim. Everywhere else vertical
+  // touch gestures remain scrollable; no pointer move cancels native scrolling.
+  cards.forEach((card,i)=>{
+    const rim=document.createElement('span');
+    rim.className='rim';rim.setAttribute('aria-hidden','true');
+    card.append(rim);
+  });
+  // Scene links are explicit play commands. Switching the menu alone never starts audio.
   all('[data-preset]').forEach(a=>a.onclick=()=>{
-    change(Number(a.dataset.preset));
-    say(t('接法已应用，仍用风铃和海浪演示','Wiring applied. Chimes and waves stand in for your audio.'));
+    chooseScene(Number(a.dataset.preset),true);
+    if (!intent) start();
     play.focus({preventScroll:true});
   });
+  $('#compareLink').onclick=()=>{
+    chooseScene(3,true);
+    compare(15);
+    if(!intent) start();
+    play.focus({preventScroll:true});
+  };
+  function getMacLink() {return $('link[rel="canonical"]').href+'#download';}
+  const mobile=matchMedia('(max-width: 600px), (pointer:coarse)');
+  function crossDevice() {
+    $('.getMac').hidden=mobile.matches;
+    all('.copy').forEach(b=>{b.hidden=!mobile.matches;});
+    resize();
+  }
+  crossDevice();
+  if (mobile.addEventListener) mobile.addEventListener('change',crossDevice);
+  all('.copy').forEach(button=>{
+    const text=button.textContent;
+    let timeout;
+    button.setAttribute('aria-live','polite');
+    button.onclick=async()=>{
+      button.textContent=text;
+      const url=getMacLink();
+      button.parentElement.querySelector('.copy-holder')?.remove();
+      clearTimeout(timeout);
+      try {
+        await navigator.clipboard.writeText(url);
+        button.textContent=t('已复制，在 Mac 上打开','Copied. Open on your Mac.');
+        timeout=setTimeout(()=>{button.textContent=text;},3500);
+      } catch (_) {
+        const holder=document.createElement('div'), field=document.createElement('input');
+        holder.className='copy-holder';
+        field.readOnly=true;field.type='text';field.value=url;
+        field.setAttribute('aria-label',text);
+        holder.textContent=t('长按复制，在 Mac 上打开','Copy this link and open it on your Mac.');
+        holder.append(field);
+        if (navigator.share) {
+          const share=document.createElement('button');
+          share.textContent=t('分享下载页','Share link');
+          share.onclick=()=>navigator.share({title:'DuoEar',url}).catch(()=>{});
+          holder.append(share);
+        }
+        button.insertAdjacentElement('afterend',holder);
+        field.focus();field.select();field.onclick=()=>field.select();
+      }
+    };
+  });
+  // Keep a deep-linked demo in context even when the introduction stacks above it.
+  if(location.hash==='#listen') requestAnimationFrame(()=>{
+    if (location.hash==='#listen') demo.scrollIntoView({block:'start',behavior:'instant'});
+  });
+  signal(play);
   const motionButton=$('#motion'),image=$('#guideimg'),motionLabel=motionButton.querySelector('span');
   const initialLabel=motionLabel.textContent;
   const still=image.src;

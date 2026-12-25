@@ -2,9 +2,32 @@
 
 # DuoEar 0.23.3 Beta · Illustrated setup
 
-[Try the audio demo](https://xilaiwang.github.io/DuoEar/en.html#listen) or follow the [silent walkthrough in Chinese](https://xilaiwang.github.io/DuoEar/demo.html). Both use sample data and neither captures your audio. The demo starts with chimes on the left and waves on the right. Select two cards to connect them, swipe across a wire to cut it, or press Esc to stop. Playback stops after one minute or when the tab is hidden. Split and Mix reconnect demo sources. The app keeps disconnected sources out of presets. In the Mac app, check the capture summary before starting.
+## Hear the difference first
 
-DuoEar’s interface is in Chinese. Use the matching labels below. To hear just two Mac apps, leave the phone unplugged. For a Mac and an iPhone, keep the iPhone connected to the Mac with one USB data cable. You don't need an iPhone app.
+1. Put on stereo headphones, lower the volume and open the [audio demo](https://xilaiwang.github.io/DuoEar/en.html#listen). Press **Play demo**. You’ll hear chimes on the left and waves on the right.
+2. Choose **Standard** and **Both** to hear both sounds in both ears, or listen to one source at a time. Switch back to **DuoEar** to choose left, right or both for each source. If both modes send everything to both ears, they sound the same.
+3. Try **Two matches**. Compare the ordinary mix with a whistle in both ears and quieter basketball dribbles on the right. Listen for the change in your left ear.
+
+| Demo scene | Left ear | Right ear |
+| --- | --- | --- |
+| Chimes & waves | Wind chimes | Waves |
+| Class & clips | Chalk on a board | Birdsong |
+| Game & stream | Footsteps and cheers | Footsteps |
+| Two matches | Soccer whistle | Soccer whistle and basketball dribbles |
+| Share a pair | Train | Crackling fire |
+| Focus | Rain | Rain and a message alert |
+
+These are the starting connections for each scene in DuoEar mode. Switching scenes keeps muted sources muted and won’t turn up a level you lowered. If one side goes quiet, check its mute button and cables first.
+
+**Try your own mix.** In DuoEar mode, tap a source card and an ear to connect them. Tap the same pair again to disconnect. On a phone, swipe vertically to scroll or across a cable horizontally to cut it. On a computer, drag a cable or use Tab and Enter to select cards. Press Esc to stop. Playback also stops when the tab is hidden or after 60 seconds.
+
+Your browser synthesizes the examples locally. The demo never captures device audio and can’t test latency or hardware compatibility. You can also try the [silent walkthrough in Chinese](https://xilaiwang.github.io/DuoEar/demo.html). Web presets can reconnect samples. The Mac app leaves disconnected sources out of presets, so check **将采集** (Planned capture) before starting. On your phone, tap **Copy link for Mac** in the [download section](https://xilaiwang.github.io/DuoEar/en.html#download).
+
+## Use your own audio
+
+Your Mac can already mix two apps in one headset. Using one earbud for your phone and your Mac speakers for everything else also works, though people nearby hear the speakers too. Use DuoEar when you want both sources in your headphones and control over where each one goes.
+
+Pair your stereo Bluetooth headphones with your Mac. The Mac handles both ears. Two Mac apps work without a phone. To add an iPhone, leave it connected to the Mac with a USB data cable. No phone app or Bluetooth multipoint required. The app interface is in Chinese. The steps below use the same labels as the app.
 
 ## Check your setup
 
@@ -49,6 +72,10 @@ Pause private audio, turn the volume down and select your stereo Bluetooth headp
 3. Click **将采集** (Planned capture). Check that only the two apps appear. If you see **另含微信**, WeChat is included too. Pause WeChat and choose **设置 → 微信 → 直连双耳** to let it play directly.
 4. Click **开始播放** (Start) and grant system audio recording permission when prompted. Mac-only routing needs no microphone permission. Pause the first app to check that only the right ear plays, then reverse the test.
 
+**Keep the main match in stereo.** Drag one more cable from the app playing on the left to the right ear. Leave the second app on the right only and turn it down. Pause the second app. You should still hear the first in both ears. For any source sent to a single ear, DuoEar combines its two channels.
+
+The Focus example needs a separately selectable app that plays its own alerts. System notifications may play through a different route. Desktop WeChat bypasses DuoEar in direct mode.
+
 **Change the mix.** Drag across a cable to cut it, press **⌘Z** to undo or click **交换左右** to swap sides. Hover over the stacked cards to preview each source and click one to edit it. The card slider affects one source. **⌥⌘O** opens the system output controls.
 
 **App limits.** Full mode supports a main source and up to two extra app cards. Tabs in the same browser share a card. Safari requires the whole Mac mix, which includes more audio than a single app. Unselected apps may still play directly.
@@ -90,7 +117,7 @@ Routing to built-in stereo speakers takes separate confirmation with strict prot
 
 The [English quick start](QUICKSTART.md) also covers connection settings, microphone access, recovery and removal.
 
-- Audio is processed locally. DuoEar does not save recordings. Check **将采集** before starting and **采集中** while running. Selected Mac audio can still be processed without a visible cable.
+- Audio is processed locally. DuoEar does not save or upload recordings. Check **将采集** before starting and **采集中** while running. Selected Mac audio can still be processed without a visible cable.
 - **Cutting a cable, muting or closing the window can leave capture running.** Pause the original players first because they may resume direct output. Click **停止采集** or **停止采集与分流** to stop. Use the menu bar icon to reopen the panel or press **⌘Q** to quit.
 - **设置 → 播放保护 → 严格防外放** binds playback to your chosen headset and mutes the Mac’s built-in speakers. They stay muted after quitting. This protection does not cover external speakers, monitors, phones or other apps playing directly.
 

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="44" viewBox="0 0 130 44" role="img" aria-labelledby="title">
+  <title id="title">戴耳机试听</title>
+  <rect x="0.5" y="0.5" width="129" height="43" rx="9" fill="#135bcb" stroke="#447dd7"/>
+  <g transform="translate(12 12) scale(0.83333)" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M2 13v-1a10 10 0 0 1 20 0v1"/>
+    <rect x="2" y="11" width="5" height="10" rx="2"/>
+    <rect x="17" y="11" width="5" height="10" rx="2"/>
+  </g>
+  <text x="78" y="27" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#ffffff">戴耳机试听</text>
+</svg>
