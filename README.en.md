@@ -1,15 +1,48 @@
 [简体中文](README.md) · **English**
 
-# DuoEar
+# DuoEar · Your Mac in one ear, your iPhone in the other
 
-**Listen to two sources through one pair of headphones.** Send a video on your Mac to your left ear and audio from your iPhone to your right. Drag a second cable to hear either source in both ears.
+**Why switch your earbuds from Mac to iPhone and back for a ten-second clip?**
 
-Pair the headphones with your Mac. Pick two Mac apps, or plug in an iPhone over USB.
+You’re watching a live lecture in the library. A classmate sends a video. Playing it out loud is out of the question. By the time you switch back to your Mac, the lecturer is on the next slide.
 
-Apple silicon Mac · macOS 26.0 or later · Build 46 · Chinese interface with an English guide
+**Keep the lecture in your left ear and play the clip in your right.** Leave your Bluetooth earbuds connected to your Mac. Plug in your iPhone with a USB data cable and [set up the split](#add-an-iphone) before class. Both can play at once. Clip too loud? Turn down just the iPhone.
 
-> [!WARNING]
-> **Dual-iPhone playback is experimental.** Both short tests with two phones failed. The left USB input briefly lost signal and ran out of buffered audio, which can cause audible dropouts. The two-hour endurance test was skipped. Start with two Mac apps or a Mac and one iPhone. Avoid this beta for uninterrupted monitoring.
+[Requirements and download](#check-your-setup) · [Explore listening setups](https://xilaiwang.github.io/DuoEar/en.html) · [Silent walkthrough in Chinese](https://xilaiwang.github.io/DuoEar/demo.html) · [English guide](docs/QUICKSTART.md)
+
+**No iPhone? [Split two Mac apps](#start-with-two-mac-apps).** Requires Apple silicon and macOS 26.0 or later. Chinese interface. Free for personal use and internal use by organizations.
+
+<p align="center">
+  <img src="docs/images/simple.png" width="540" alt="Simple mode. The Mac goes to the left ear and the iPhone to the right, each with its own volume slider.">
+</p>
+
+## Two Mac apps competing for your attention?
+
+### Play your own music until the show starts
+
+The stream has played the same countdown music three times. Mute it and you’ll keep checking the window to see if the host is on.
+
+Keep the stream low in your left ear and play your own music in the right. When the host comes on, pause the music and drag one more cable from the stream to your right ear. **Now the show is in stereo.**
+
+**Try it.** [Connect two apps](#start-with-two-mac-apps) as shown below. Click **交换左右** (Swap) and listen for the song to move from right to left.
+
+<p align="center">
+  <img src="docs/images/mac-apps.png" width="540" alt="Full mode. Video on the left, music on the right, no phone connected.">
+</p>
+
+### Two matches kick off at once. Which one do you mute?
+
+You mute one game. The next time you look, the score has changed. Keep the match you’re watching in stereo and turn the other down in your right ear. When that crowd roars, glance over.
+
+Watching both on the web? Use two browsers you can select separately in DuoEar. Tabs in the same browser share a card. Safari requires the full Mac mix.
+
+## Two people on a train. One pair of earbuds. Who gets them?
+
+You want to finish a movie on your Mac. Your travel companion wants to hear a podcast on your iPhone. Use the setup in the first screenshot and take one earbud each. Set the two volumes separately in DuoEar and pause either player independently.
+
+**Will you miss dialogue that’s only on the right?** When a source goes to just one ear, DuoEar combines its left and right channels. Even a line panned hard right reaches the left earbud. Pause other audio before sharing. Some apps can still play directly.
+
+Screenshots use sample data. Before sharing, check [what gets captured and what can play through the speakers](#privacy-and-safe-listening).
 
 ## Check your setup
 
@@ -27,20 +60,10 @@ See Apple’s [chip identification guide](https://support.apple.com/en-us/116943
 
 This round used an M3 MacBook Air running macOS 26.6 and AirPods Pro. Other models have not been individually verified. No phone is required for Mac-only use.
 
-**[Get 0.23.3 Beta](https://github.com/XilaiWang/DuoEar/releases/tag/v0.23.3-beta.1)** · [Product page](https://xilaiwang.github.io/DuoEar/en.html) · [Try the silent demo](https://xilaiwang.github.io/DuoEar/demo.html) · [English quick start](docs/QUICKSTART.md)
+> [!WARNING]
+> **Dual-iPhone playback is experimental.** Both short tests with two phones failed. The left USB input briefly lost signal and ran out of buffered audio, which can cause audible dropouts. The two-hour endurance test was skipped. Start with two Mac apps or a Mac and one iPhone. Avoid this beta for uninterrupted monitoring.
 
-![Full mode with a video app wired to the left ear and a music app to the right](docs/images/mac-apps.png)
-
-## What would you like to hear?
-
-| Scenario | Left ear | Right ear | Setup |
-| --- | --- | --- | --- |
-| Compare a reference track with a work in progress | Music player | Audio editor | Pick two Mac apps in Full mode. Pause one at a time to compare. |
-| Follow a tutorial while trying a mobile app | Mac tutorial | iPhone app sounds | Connect one iPhone over USB and choose Split. |
-| Keep music in both ears while playing a game | Music and game sounds | Music | Wire the music app to both ears and the game to the left. |
-| Keep both devices audible on both sides | Mac and iPhone | Mac and iPhone | Choose Mix and lower the louder source on its card. |
-
-The [interactive demo](https://xilaiwang.github.io/DuoEar/demo.html) uses simulated devices and screenshots. It plays no sound and needs no audio permissions. The screenshots here also use sample data.
+**[Get 0.23.3 Beta](https://github.com/XilaiWang/DuoEar/releases/tag/v0.23.3-beta.1)** · [Setup and updates](docs/QUICKSTART.md) · [Report a problem](https://github.com/XilaiWang/DuoEar/issues/new/choose)
 
 ## Install on macOS
 
