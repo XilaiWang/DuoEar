@@ -1,5 +1,5 @@
 name: 参与测试与体验反馈
-description: 报名后续 Mac 真机测试，或反馈网页练习与操作体验
+description: 反馈网页练习、安装版体验或参与后续测试
 title: "[Beta] "
 body:
   - type: markdown
@@ -13,6 +13,7 @@ body:
       label: 参与方式
       options:
         - 我想报名下一轮 Mac 真机测试
+        - 我想反馈安装版体验
         - 我想反馈网页练习体验
         - 我有使用建议
     validations:

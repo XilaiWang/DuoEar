@@ -1,34 +1,56 @@
-# DuoEar · 0.23.3 Beta（构建 46）
+**简体中文** · [English](README.en.md)
 
-**一副耳机，左耳听视频，右耳听音乐。** 从 Mac 上的音源卡拖一条线到左耳或右耳，也可以同时连到两边。你可以只用两个 Mac 应用，也可以通过 USB 接入 iPhone。双手机同时播放为实验功能。耳机只需连接 Mac。
+# DuoEar
 
-macOS 应用适用于 **Apple 芯片 Mac · macOS 26.0 或更高版本**。中文界面，建议使用立体声蓝牙耳机。Beta 版的设备兼容性仍需逐项验证。
+**一副耳机，左耳听电脑，右耳听手机。** 也可以把两个 Mac 应用分给左右耳，或让两个音源都在双耳播放。整副耳机连到 Mac，iPhone 通过数据线输入。拖动一条线就能更改声音去向。
 
-## 今天可以试什么
+[产品主页](https://xilaiwang.github.io/DuoEar/)　·　[在线接线练习](https://xilaiwang.github.io/DuoEar/demo.html)　·　[图文指南](docs/GUIDE.md)　·　[反馈问题](https://github.com/XilaiWang/DuoEar/issues/new/choose)
 
-**[打开网页接线练习](https://xilaiwang.github.io/DuoEar/demo.html)**　·　**[报名和反馈](https://github.com/XilaiWang/DuoEar/issues/new/choose)**
+> [!WARNING]
+> **双手机是实验功能，有已知断音问题。** 两轮短测都检测到左路 USB 输入短暂失去信号、缓冲不足，可能出现断音。双机短测未通过，两小时耐久测试已跳过。不建议用于需要连续监听的场合。
 
-本轮开放交互体验和测试招募。**暂未提供 Mac 安装包。** 网页用模拟设备演示五种场景，不会访问你的耳机、麦克风或手机，也不会播放音频。实际音质、延迟和稳定性需要安装应用后才能测试。
+## 我的设备能用吗？
 
-1. 选择一种场景，点击蓝色提示框或「下一步」，尝试在最后一步判断音源去向。
-2. 想参加后续真机测试，可在 Issues 选择「参与测试与体验反馈」，填写希望测试的场景。反馈公开可见，请勿留下邮箱、电话、设备名称或截图。
-3. 涉及意外外放、权限或隐私问题，请按[安全反馈指引](SECURITY.md)私下报告。
+**下载前先看「苹果菜单 → 关于本机」。** 「芯片」须为 Apple 芯片（如 M 系列或 A18 Pro），且已安装 **macOS 26.0 或更高版本**。此包只有 arm64 版本。**Intel Mac、macOS 15 及更早版本、Windows 和手机端均无法安装。**
 
-**[安装与更新](docs/INSTALL.md)　·　[离线接线练习](docs/demo.html)　·　[完整指南](docs/GUIDE.md)　·　[常见问题](SUPPORT.md)　·　[English](docs/QUICKSTART.md)**
+| 想怎么用 | 下载前如何判断 |
+| --- | --- |
+| Mac 电脑 | MacBook Air / Pro 和 Mac mini（M1 起）、iMac（2021 起）、Mac Studio（2022 起）、Mac Pro（2023 款）、MacBook Neo（A18 Pro）等机型需同时符合上面的芯片和系统要求。只看机型名或年份不够。 |
+| 蓝牙分耳 | 在 Mac「声音」里选已连接的立体声蓝牙耳机。耳机须提供两个输出声道。通话切换至单声道时不能分耳。无需左右耳单独配对。 |
+| 内建扬声器 | 仅限能提供双声道的 Mac 内建扬声器。分流需手动确认并关闭严格防外放，声音会公开播放。此版不支持向有线耳机、USB 声卡、HDMI 或 AirPlay 分流。 |
+| 接入 iPhone（可选） | 用能传数据的线连接、解锁并信任 Mac。打开「音频 MIDI 设置」，启用 iPhone 后须能看到 2 个输入声道。仅充电线或只连蓝牙不行。没有逐款 iPhone 或 iOS 版本保证。 |
+| 手机端限制 | 只接收 iPhone 播放声，不提供 Android、iPad 输入，不将耳机麦克风回传给手机，不保证手机通话走 USB。 |
 
-## 安装包发布后的步骤
+苹果提供了[芯片识别方法](https://support.apple.com/zh-cn/116943)和[macOS 26 机型清单](https://support.apple.com/zh-cn/122867)。能运行 macOS 26 的 Intel 机型也无法使用本版。
+
+本轮设备为 MacBook Air（M3，macOS 26.6）和 AirPods Pro。其他机型未逐款验证。只用两个 Mac 应用，无需手机。
+
+**[下载 0.23.3 Beta · 构建 46](https://github.com/XilaiWang/DuoEar/releases/tag/v0.23.3-beta.1)**　·　[安装与更新](docs/INSTALL.md)　·　[隐私与权限](docs/PRIVACY.md)　·　[常见问题](SUPPORT.md)
+
+## 适合哪些场景？
+
+| 场景 | 左耳 | 右耳 | 接法 |
+| --- | --- | --- | --- |
+| 看电脑上的操作教程，同时在手机上练习 | Mac 教程 | iPhone 的操作反馈 | 简洁模式用「分流」 |
+| 练外语，比较两个播放器里的原声和配音 | 原声播放器 | 配音播放器 | 完整模式选择两个独立应用，用「左右分流」 |
+| 玩游戏时保留背景音乐 | 音乐和游戏 | 音乐 | 音乐连双耳，游戏只连左耳 |
+| 希望两边都能听到电脑和手机 | Mac 和 iPhone | Mac 和 iPhone | 选「混音」，再分别调节两张音源卡 |
+
+网页接线练习使用模拟数据，不播放声音，无需音频权限。下方截图来自实际应用界面，设备、音源和电量为示例。
+
+## 安装与更新
 
 **已有旧版？** 替换前先暂停媒体，停止采集，按 ⌘Q 退出，按[升级和回退步骤](docs/INSTALL.md)备份原应用和设置。
 
-1. 等发布页列出安装附件后，在仓库首页打开 **Releases → 标记为 Pre-release 的 0.23.3 Beta → Assets**，下载 `DuoEar-0.23.3-macOS-arm64.zip` 和 `SHA256SUMS`。如果没看到这两个文件，请等附件齐全再安装。GitHub 自动提供的 **Source code** 压缩包不能直接安装。
+1. 打开上方测试版链接，展开 **Assets**，下载 `DuoEar-0.23.3-macOS-arm64.zip` 和 `SHA256SUMS`。如果没看到这两个文件，请等附件齐全再安装。GitHub 自动提供的 **Source code** 压缩包不能直接安装。
 2. 在「终端」输入 `shasum -a 256`，再打一个空格，把 ZIP 拖进终端，按回车。打开 `SHA256SUMS`，逐位核对同名文件的 64 位校验值。
+
+   本版 ZIP 的 SHA-256 为 `0143d8a57c0a8f32396f90f6ed790cc374de029f5428063d8d160955160841b1`。
 3. 校验一致后再用访达解压。首次安装把 DuoEar 拖到「应用程序」后打开，升级时在原位置替换。校验不符或 macOS 提示无法验证、文件损坏时请停止安装，保留系统安全检查。
 
 打开「DuoEar → 关于 DuoEar」核对版本和构建号。升级后请再检查连线、音量与设备绑定。
 
 ## 先试两个 Mac 应用
-
-下图来自本版应用界面，使用模拟设备、音源名称和电量。初次使用可以先不接手机。
 
 ![完整模式的两张应用卡分别接到左耳和右耳，视频走左耳，音乐走右耳](docs/images/mac-apps.png)
 
@@ -43,7 +65,7 @@ macOS 应用适用于 **Apple 芯片 Mac · macOS 26.0 或更高版本**。中�
 
 要换边就点「交换左右」。也可从卡片朝内的边缘拖线，划过连线剪断，按 ⌘Z 撤销上一次接线变更。悬停唱片可预览，点击可调音量或移除。主卡单选应用时，移除的应用可能恢复直接播放。
 
-想先熟悉操作？打开[接线练习](docs/demo.html)，在文件页选择 **Download raw file** 下载单个 HTML，再用浏览器在本机打开。示例只用于练习，实际接线和试听请回 DuoEar 完成。
+想先熟悉操作？打开[离线接线练习](docs/demo.html)，在文件页选择 **Download raw file** 下载单个 HTML，再用浏览器在本机打开。示例只用于练习，实际接线和试听请回 DuoEar 完成。
 
 ## 其他用法
 
@@ -80,7 +102,7 @@ macOS 应用适用于 **Apple 芯片 Mac · macOS 26.0 或更高版本**。中�
 </details>
 
 <details>
-<summary><strong>两台 iPhone · 实验功能</strong></summary>
+<summary><strong>两台 iPhone · 实验功能，可能断音</strong></summary>
 
 ![双手机模式中的两个独立 USB 音源和左右耳连线](docs/images/dual.png)
 
@@ -118,7 +140,3 @@ macOS 应用适用于 **Apple 芯片 Mac · macOS 26.0 或更高版本**。中�
 ## 使用许可
 
 个人可免费使用，企业、学校等单位可免费内部使用。自有源码和对外再分发权利保留。欢迎分享发布页链接。详见[二进制使用许可](LICENSE)及[第三方许可与署名](Licenses/NOTICE.md)。
-
-## English
-
-DuoEar routes two Mac apps or USB audio from up to two iPhones to either ear of a stereo headset connected to your Mac. It requires Apple silicon and macOS 26 or later. The interface is in Chinese. The silent web walkthrough is open for feedback. The Mac installer is pending validation. See the [English quick start](docs/QUICKSTART.md) for the upcoming release. Mac-only routing needs system audio permission and no microphone access. Check that iPhone is absent from the capture summary. Dual-iPhone playback is experimental.

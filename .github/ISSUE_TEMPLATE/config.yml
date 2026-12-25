@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: 私密安全报告 / Private security report
+    url: https://github.com/XilaiWang/DuoEar/security/advisories/new
+    about: 涉及意外外放、未经同意的采集或隐私问题时请私下反馈。Please report privacy and safety concerns privately.
