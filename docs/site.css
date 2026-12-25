@@ -939,3 +939,84 @@ figcaption>span{display:block;color:var(--sub);font-size:13px;text-align:center;
  .lead .samples :is(button,a),.lead .samples #tryDaily{min-height:36px}
  .demo .topline{padding-block:0}
 }
+
+/* A quiet first view, then the live mixer in the same footprint. */
+@media(min-width:951px){
+ .lead h1{font-size:clamp(43px,4.8vw,65px)}
+ .lead:lang(en) h1{font-size:clamp(45px,4.7vw,64px);line-height:1.16}
+ .lead:lang(en) h1 em{font-size:.84em}
+}
+@media(max-width:950px){
+ .lead h1,.lead:lang(en) h1{font-size:min(7vw,45px)}
+ .lead:lang(en) h1 br{display:none}
+ .lead:lang(en) h1{font-size:min(6.5vw,44px)}
+}
+#listen .topline,#listen .toolbar{position:relative}
+#listen #contextLine{display:none;position:absolute;inset:0;justify-content:center;pointer-events:none;text-align:center;text-wrap:balance}
+#listen:is([data-intro],[data-phase]) #contextLine{display:flex}
+#listen:is([data-intro],[data-phase]) .toolbar :is(h2,.tools),
+#listen[data-intro] :is(.switch,.volume){visibility:hidden;opacity:0;pointer-events:none}
+#listen[data-intro] .source .pad{transform:translateY(18px)}
+#advanced{position:absolute;right:0;min-height:42px;color:var(--sub);gap:5px;font-weight:540;font-size:14px}
+#advanced:hover,#advanced:focus-visible{color:var(--accent)}
+#listen .transport #autoPlay{min-width:166px}
+#listen .transport #autoPlay[aria-pressed=true] svg,#listen[data-auto-entry] #play:not(.playing) svg{display:none}
+#listen[data-auto-entry] #play:not(.playing){background:transparent;color:var(--sub);min-width:86px}
+#listen .transport #play.playing{min-width:106px}
+#listen #autoPlay:enabled:not([aria-pressed=true]):hover{background:var(--accent);color:#fff}
+#listen[data-result] .transport #autoPlay{color:var(--ink);background:#eeeee8}
+#listen[data-result] :is(#afterGet,#replay,#quickCompare){min-height:42px;padding-inline:10px;font-size:14px}
+#listen[data-result] #afterGet{background:var(--ink);color:white;border-radius:9px}
+#listen[data-result] #afterGet:hover{background:var(--accent)}
+#listen[data-result] #replay{color:var(--accent);font-weight:600;white-space:nowrap}
+#listen[data-result] #hint{font-size:14px}
+.hero:has([data-result]) .install :is(.getMac,.copy){visibility:hidden;pointer-events:none}
+.hero:has([data-result]) .install .guide{margin-left:0}
+#listen[data-replay][data-phase] .transport:before{animation-duration:6s}
+@media(prefers-reduced-motion:no-preference){
+ #listen .source .pad,#listen .volume,#listen .switch,#listen .toolbar :is(h2,.tools){transition:opacity .2s ease,transform .28s cubic-bezier(.2,.75,.3,1)}
+ #listen #contextLine,#listen[data-result] #afterGet,#listen[data-result] #replay{animation:settle .26s ease-out}
+}
+@media(max-width:1120px){
+ #listen[data-result] :is(#afterGet,#replay,#quickCompare){padding-inline:6px;font-size:13px}
+}
+@media(max-width:600px){
+ #listen .transport{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr) auto}
+ #listen .transport :is(#autoPlay,#play),#listen .transport #play.playing,#listen[data-auto-entry] #play:not(.playing){min-width:0}
+ #listen[data-result] :is(#afterGet,#replay,#quickCompare){padding:0 5px;font-size:13px}
+ #listen[data-result] #hint{position:absolute;clip-path:inset(50%);width:100%;height:auto;overflow:hidden}
+ #listen[data-intro] .source .pad{transform:translateY(16px)}
+ #advanced{font-size:13px}
+}
+@media(max-width:375px){
+ #listen[data-result] :is(#afterGet,#replay,#quickCompare){font-size:12px;padding:0 4px}
+ #listen .transport #autoPlay svg{display:none}
+ #listen .transport #play.playing svg{display:none}
+}
+.hero .lead .samples :is(a,button)[aria-current=true]:before{content:none}
+@media(max-width:600px){
+ .hero .lead:lang(en) h1{font-size:6.7vw}
+ .hero .lead h1 em:lang(en){margin-left:0}
+ #listen:not([data-auto-entry]) .transport{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr) auto}
+ #listen:not([data-auto-entry]) .transport #autoPlay svg{display:none}
+ #listen .transport #autoPlay{padding-inline:1px}
+ #listen .transport #play{padding-inline:0}
+ #listen[data-auto-entry] .transport #play.playing svg{display:none}
+}
+.install{position:relative}
+.hero:has([data-result]) .install .guide{visibility:hidden;pointer-events:none}
+#nextStep{position:absolute;inset:0 0 auto;font-size:14px;font-weight:550;color:var(--ink);display:flex;align-items:center;min-height:46px;line-height:1.4;text-wrap:balance}
+#listen[data-result] #afterGet{background:var(--accent)}
+#listen[data-result] #afterGet:hover{background:#8a351d}
+#listen[data-result] .transport #autoPlay:enabled:hover{color:var(--ink);background:#e8e7df}
+#listen[data-result] #hint{font-size:var(--lesson-size,14px)}
+@media(max-width:950px){#nextStep{justify-content:center}}
+@media(max-width:600px){
+ #listen[data-result] .lesson{position:relative}
+ #listen[data-result] #hint{width:100%;height:auto;white-space:nowrap;line-height:1.35;font-size:12px}
+ #listen[data-result] #afterGet{min-height:36px;padding-inline:9px}
+ #nextStep{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #nextStep:not([hidden]){animation:settle .26s ease-out}
+}

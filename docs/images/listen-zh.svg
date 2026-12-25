@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="144" height="44" viewBox="0 0 144 44" role="img" aria-labelledby="title">
-  <title id="title">12 秒自动对比</title>
-  <rect x=".5" y=".5" width="143" height="43" rx="8" fill="#252621" stroke="#72746d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="142" height="44" viewBox="0 0 142 44" role="img" aria-labelledby="title">
+  <title id="title">试听 12 秒人声对比</title>
+  <rect x=".5" y=".5" width="141" height="43" rx="8" fill="#252621" stroke="#72746d"/>
   <path d="M15 15.6c0-.94.93-1.4 1.73-.91l10.38 6.41c.69.42.69 1.38 0 1.8l-10.38 6.41c-.8.49-1.73.03-1.73-.91z" fill="#f8f7f2"/>
-  <text x="83" y="27" text-anchor="middle" font-family="Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="600" fill="#f8f7f2">12 秒自动对比</text>
+  <text x="82" y="27" text-anchor="middle" font-family="Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="600" fill="#f8f7f2">试听 12 秒</text>
 </svg>

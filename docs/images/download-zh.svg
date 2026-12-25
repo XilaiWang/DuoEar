@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="132" height="44" viewBox="0 0 132 44" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="44" viewBox="0 0 124 44" role="img" aria-labelledby="title">
   <title id="title">适配与下载</title>
-  <rect x=".5" y=".5" width="131" height="43" rx="8" fill="#f8f7f2" stroke="#c6c6bd"/>
+  <rect x=".5" y=".5" width="123" height="43" rx="8" fill="#f8f7f2" stroke="#c6c6bd"/>
   <path d="M21 13.75v11.5m-4.4-4.4 4.4 4.4 4.4-4.4M13.5 25.5v3.6h15v-3.6" fill="none" stroke="#252621" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="77" y="27" text-anchor="middle" font-family="Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="600" fill="#252621">适配与下载</text>
+  <text x="74" y="27" text-anchor="middle" font-family="Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600" fill="#252621">适配与下载</text>
 </svg>
