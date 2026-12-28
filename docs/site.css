@@ -993,11 +993,11 @@ figcaption>span{display:block;color:var(--sub);font-size:13px;text-align:center;
  #listen .transport #autoPlay svg{display:none}
  #listen .transport #play.playing svg{display:none}
 }
-.hero .lead .samples :is(a,button)[aria-current=true]:before{content:none}
+.hero .lead .samples :is(a,button)::before{content:none}
 @media(max-width:600px){
  .hero .lead:lang(en) h1{font-size:6.7vw}
  .hero .lead h1 em:lang(en){margin-left:0}
- #listen:not([data-auto-entry]) .transport{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr) auto}
+ #listen:not([data-auto-entry]) .transport{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto}
  #listen:not([data-auto-entry]) .transport #autoPlay svg{display:none}
  #listen .transport #autoPlay{padding-inline:1px}
  #listen .transport #play{padding-inline:0}
@@ -1019,4 +1019,96 @@ figcaption>span{display:block;color:var(--sub);font-size:13px;text-align:center;
 }
 @media(prefers-reduced-motion:no-preference){
  #nextStep:not([hidden]){animation:settle .26s ease-out}
+}
+
+/* Comparison timeline keeps both phases visible. The live hint changes at phase boundaries. */
+#listen .transport::before{display:none}
+#stages{order:9;display:grid;grid-template-columns:1fr 2fr;gap:6px;margin:4px 0 7px;color:var(--sub);font-size:12px}
+#listen[data-replay] #stages,#stages[data-stage=done]:has(#mixTime[data-short]){grid-template-columns:1fr 1fr}
+#stages span{position:relative;padding:5px 6px 0;border-top:3px solid #d3d4cb;text-align:left}
+#stages span::before{content:'';position:absolute;inset:-3px 0 auto;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left}
+#stages #splitTime::before{background:var(--sea)}
+#stages[data-stage=mix] #mixTime,#stages[data-stage=split] #splitTime,#stages[data-stage=done] #splitTime{font-weight:650;color:var(--ink)}
+#stages[data-stage=split] #mixTime::before,#stages[data-stage=done] span::before{transform:none}
+#stages[data-stage=mix] #mixTime::before,#stages[data-stage=split] #splitTime::before{animation:demoTime var(--stage-time,4s) linear forwards}
+#splitTime{--stage-time:8s}
+#listen[data-replay] #stages span{--stage-time:3s}
+@media(prefers-reduced-motion:reduce){
+ #stages[data-stage=mix] #mixTime::before,#stages[data-stage=split] #splitTime::before{animation:none;transform:none}
+}
+#listen .transport #autoPlay:enabled:not([aria-pressed=true]){background:var(--ink);color:#fff}
+#listen .transport #autoPlay:enabled:not([aria-pressed=true]):hover{background:var(--accent)}
+#listen .transport #play:not(.playing){border:1px solid var(--line);background:#eeeee8;color:var(--ink)}
+#listen .transport #play.playing{border:1px solid var(--ink)}
+#listen .transport #play{min-width:110px}
+#advanced{background:var(--paper);padding-inline:6px}
+#listen #contextLine{padding-inline:4px}
+#listen[data-phase] .toolbar .tools{visibility:hidden;pointer-events:none}
+#listen[data-result] #hint{position:static;clip-path:none;white-space:normal}
+#listen[data-result] .lesson{flex-wrap:wrap;justify-content:flex-start}
+#listen[data-result] .lesson #hint{flex:1 0 100%;text-align:left}
+#listen[data-result] .lesson :is(button,a){min-height:44px}
+.hero:has([data-result]) .install :is(.getMac,.copy,.guide):focus{visibility:visible;pointer-events:auto}
+.lead:lang(en) h1,.hero .lead:lang(en) h1{white-space:normal;text-wrap:balance}
+.lead .samples{flex-wrap:wrap;row-gap:0}
+.why .routing-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:center}
+.routing-compare>div{min-width:0;background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:14px}
+.routing-compare h3{font-size:17px;margin-bottom:12px}
+.why .routing-compare dl>div+div{padding-top:8px;margin-top:8px}
+.why .routing-compare dt{color:var(--ink);font-size:13px}
+.routing-compare dd{display:flex;flex-wrap:wrap;gap:4px;font-size:12px}
+.routing-compare dd span{border-radius:5px;padding:2px 5px;line-height:1.5}
+.source-main{color:#174f92;background:#e7effa}
+.source-second{color:#14604f;background:#e3f1e9}
+.setup{align-items:start;row-gap:24px}
+.app-window{grid-column:2;grid-row:1 / span 2;align-self:center}
+.app-window img{max-width:100%;width:100%;height:auto;border-radius:12px;display:block}
+.app-window figcaption{color:var(--sub);font-size:13px;margin:10px 0 0}
+.setup>figure:not(.app-window){grid-column:1}
+.setup .guide{min-height:44px;margin-inline-end:18px}
+.setup-paths{display:grid;gap:8px;margin:18px 0}
+.setup-paths>div{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.setup-paths h3{font:inherit;font-size:16px;font-weight:650}
+.setup-paths p{font-size:14px;margin:4px 0 0}
+.setup-paths .risk{background:#fff2d9;border-color:#ddc18a;color:#684400}
+.setup-paths .risk summary{font-size:13px;min-height:44px;color:inherit}
+.download{align-items:start}
+@media(max-width:950px){
+ .app-window,.setup>figure:not(.app-window){grid-column:auto;grid-row:auto}
+ .app-window{max-width:540px;justify-self:center}
+}
+#listen .transport{order:0;margin-top:0;padding:0 0 5px;border-top:0}
+#stages{order:0;margin:2px 0 6px}
+#listen[data-intro] .scene{max-width:calc(100% - 96px)}
+@media(max-width:600px){
+ #listen .transport{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto}
+ #listen .transport #play{min-width:0;font-size:12px}
+ #listen .transport :is(#play,#autoPlay){min-height:44px}
+ .lead .samples :is(a,button),.lead .samples #tryDaily{min-height:44px}
+}
+
+.package-jump{display:none}
+#package{scroll-margin-top:24px}
+@media(max-width:950px){.package-jump{display:inline-flex;min-height:44px;margin-top:4px;color:var(--accent)}}
+
+.hero .lead h1{text-wrap:balance}
+.recipe a{color:var(--ink)}
+.recipe a:hover{color:var(--accent)}
+@media(min-width:601px) and (max-width:1120px){
+ #listen .transport{flex-wrap:wrap;row-gap:4px}
+ #listen .transport #safety{order:1;flex-basis:100%;text-align:left}
+ #listen .transport .utilities{margin-left:auto}
+}
+
+/* Keep each headline clause intact and carry the accent through scene changes. */
+.hero .lead h1{white-space:normal;text-wrap:balance}
+.hero .lead h1>*{display:inline-block;max-inline-size:100%}
+.hero .lead h1 em{margin-left:0}
+.hero .lead .method.alternate{margin-top:4px}
+#download .get .build{margin:10px 0 14px}
+@media(min-width:951px){
+ .hero .lead{container-type:inline-size}
+ .hero .lead h1{font-size:clamp(36px,12.5cqi,65px)}
+ .hero .lead:lang(en) h1{font-size:clamp(38px,11.7cqi,62px)}
+ .hero .lead h1>*{display:block}
 }

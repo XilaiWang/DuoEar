@@ -12,8 +12,8 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xilaiwang.github.io/DuoEar/images/share-index.png">
 <link rel="canonical" href="https://xilaiwang.github.io/DuoEar/"><link rel="alternate" hreflang="zh-Hans" href="https://xilaiwang.github.io/DuoEar/"><link rel="alternate" hreflang="en" href="https://xilaiwang.github.io/DuoEar/en.html">
 <link rel="icon" href="images/duoear.png">
-<link rel="stylesheet" href="site.css?v=clarity1">
-<script defer src="audio.js?v=clarity1"></script><script defer src="play.js?v=clarity1"></script></head>
+<link rel="stylesheet" href="site.css?v=465cb939-1aa3d0a4">
+<script defer src="audio.js?v=465cb939-1aa3d0a4"></script><script defer src="play.js?v=465cb939-1aa3d0a4"></script></head>
 <body>
 <header><div class="bound nav">
  <a href="#top" class="word"><img width="42" height="42" src="images/duoear.png" alt="">DuoEar</a>
@@ -23,10 +23,11 @@
 <section class="hero bound">
  <div class="lead">
   <div class="overline"><i></i> Mac 音频分流</div>
-  <h1>一副耳机，<br><em>左右各听一路。</em></h1>
-  <p>朋友发来十秒视频，耳机要切两次？左耳继续听 Mac 上的课，右耳听 iPhone 视频。</p>
-  <p class="method">iPhone 需接 USB 并启用音频。也能只用两个 Mac 应用。</p>
-  <div class="samples"><a href="#daily" id="tryDaily" aria-current="true">网课与视频</a><button type="button" id="tryVoices">双场解说</button><button type="button" id="tryMessage">电影与留言</button></div>
+  <h1><span>一副耳机，</span><em>左右各听一路。</em></h1>
+  <p>左耳继续听 Mac 上的课，右耳听 iPhone 视频。不用来回切耳机，也不用开外放。</p>
+  <p class="method">耳机连 Mac。iPhone 接 USB 数据线，启用音频后保持连接。</p>
+  <p class="method alternate">也可只用两个独立 Mac 应用，无需手机。</p>
+  <div class="samples"><a href="#daily" id="tryDaily" aria-current="true">网课与视频</a><button type="button" id="tryVoices">两场比赛</button><button type="button" id="tryMessage">电影与留言</button></div>
   <a class="why-link" href="#why">已经能一起放，为什么还要分耳？<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
  </div>
  <div class="install">
@@ -37,20 +38,21 @@
   <p><a href="#download">查看适配</a> · Apple 芯片 · macOS 26.0 起 · 立体声蓝牙耳机</p>
   <p class="proof"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 4 5v6c0 6 4 9 8 11 4-2 8-5 8-11V5zM8.5 11.5l2.5 2.6 4.7-5.2"/></svg>0.23.3 Beta 已通过 Apple 公证，音频在本机处理。</p>
  </div>
- <section class="demo" id="listen" data-mask="15" data-mode="normal" tabindex="0" aria-keyshortcuts="Space" aria-label="有声分耳试听台">
+ <section class="demo" id="listen" data-mask="9" data-mode="duo" data-scene="7" tabindex="0" aria-keyshortcuts="Space" aria-label="有声分耳试听台">
   <span class="alias" id="message" aria-hidden="true"></span><span class="alias" id="auto" aria-hidden="true"></span><span class="alias" id="daily" aria-hidden="true"></span><span class="alias" id="compare" aria-hidden="true"></span><span class="alias" id="class" aria-hidden="true"></span><span class="alias" id="gaming" aria-hidden="true"></span><span class="alias" id="matches" aria-hidden="true"></span><span class="alias" id="sharing" aria-hidden="true"></span><span class="alias" id="focus" aria-hidden="true"></span><span class="alias" id="commentary" aria-hidden="true"></span><span class="alias" id="check" aria-hidden="true"></span>
-  <div class="transport"><button type="button" id="autoPlay" aria-describedby="safety" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg><span>戴上耳机，听 12 秒</span></button>
-   <button type="button" id="play" disabled aria-describedby="safety"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5" fill="currentColor" stroke="none"/></svg><span>手动试听</span></button>
+  <div id="stages" role="group" data-stage="idle" aria-label="自动对比阶段"><span id="mixTime">混播 4 秒</span><span id="splitTime">分耳 8 秒</span></div>
+  <div class="transport"><button type="button" id="autoPlay" aria-describedby="stages safety" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg><span>播放 12 秒对比</span></button>
+   <button type="button" id="play" disabled aria-describedby="safety"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5" fill="currentColor" stroke="none"/></svg><span>直接听分耳</span></button>
    <p id="safety">耳机调低音量 · 仅播示例，不采集</p>
    <div class="utilities"><button id="helpSound" type="button" aria-label="听不出区别？" title="听不出区别？" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9.3 9a2.8 2.8 0 1 1 4.2 2.4c-1.2.65-1.5 1.1-1.5 2.2M12 17h.01"/></svg></button>
    <button id="share" type="button" title="分享场景" aria-label="分享场景"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 11H4v10h16V11h-3"/></svg></button></div></div>
   <div id="shareResult" hidden><label for="shareText">复制这个场景链接</label><input id="shareText" type="text" readonly></div>
   <div class="topline">
-   <label class="scene"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/></svg><select id="scene" aria-label="更换试听场景"><option value="0">风铃与海浪</option><option value="1">粉笔与鸟鸣</option><option value="2">游戏和直播</option><option value="3">哨声与运球</option><option value="4">两人分享</option><option value="5">专心工作</option><option value="6">双场解说</option><option value="7">网课与视频</option><option value="8">电影与留言</option></select><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></label>
+   <label class="scene"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/></svg><select id="scene" aria-label="更换试听场景"><option value="6">两场比赛</option><option value="4">两人一副耳机</option><option value="2">游戏与直播</option><option value="7" selected>网课与视频</option><option value="8">电影与留言</option><option value="5">专心工作</option><option value="0">风铃与海浪</option><option value="1">网课与视频 · 音效</option><option value="3">两场比赛 · 音效</option></select><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></label>
    <button id="advanced" type="button" aria-controls="board">自己接线 <span aria-hidden="true">↗</span></button>
    <div class="switch" role="group" aria-label="切换对比，两种模式使用同一组声音">
-    <button type="button" id="normal" aria-pressed="true" title="点按切换，按住临时对比">普通播放</button>
-    <button type="button" id="duo" aria-pressed="false">DuoEar</button>
+    <button type="button" id="normal" aria-pressed="false" title="点按切换，按住临时对比">普通播放</button>
+    <button type="button" id="duo" aria-pressed="true">DuoEar</button>
    </div>
   </div>
   <div class="toolbar">
@@ -66,29 +68,29 @@
   <div id="board" aria-label="音频接线" role="group">
     <canvas id="wires" aria-hidden="true"></canvas>
     <div class="source card mac">
-  <button type="button" class="pad" data-node="mac" aria-pressed="false" aria-label="Mac · 风铃">
+  <button type="button" class="pad" data-node="mac" aria-pressed="false" aria-label="Mac · 摄影课">
     <img src="images/laptop.png" alt="" draggable="false">
-    <span class="appicon" aria-hidden="true" hidden></span><span class="name"><strong>Mac</strong><small>风铃</small></span>
+    <span class="appicon" aria-hidden="true" hidden></span><span class="name"><strong>Mac</strong><small>摄影课</small></span>
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
   <div class="volume"><button type="button" class="mute" data-source="0" aria-label="静音 Mac" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M2 9h4l5-5q1-1 1 1v14q0 2-1 1l-5-5H2z"/><path d="M15.4 8.2a6 6 0 0 1 0 7.6M18.4 5a11 11 0 0 1 0 14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M2 9h4l5-5q1-1 1 1v14q0 2-1 1l-5-5H2z"/><path d="m16 9 6 6m0-6-6 6"/></svg></button>
-   <input id="mac-volume" type="range" min="0" max="100" value="48" aria-label="Mac 音量"><span class="level">48%</span>
+   <input id="mac-volume" type="range" min="0" max="100" value="42" aria-label="Mac 音量"><span class="level">42%</span>
   </div>
 </div><div class="source card phone">
-  <button type="button" class="pad" data-node="phone" aria-pressed="false" aria-label="iPhone · 海浪">
+  <button type="button" class="pad" data-node="phone" aria-pressed="false" aria-label="iPhone · 短视频">
     <img src="images/phone.png" alt="" draggable="false">
-    <span class="appicon" aria-hidden="true" hidden></span><span class="name"><strong>iPhone</strong><small>海浪</small></span>
+    <span class="appicon" aria-hidden="true" hidden></span><span class="name"><strong>iPhone</strong><small>短视频</small></span>
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
   <div class="volume"><button type="button" class="mute" data-source="1" aria-label="静音 iPhone" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M2 9h4l5-5q1-1 1 1v14q0 2-1 1l-5-5H2z"/><path d="M15.4 8.2a6 6 0 0 1 0 7.6M18.4 5a11 11 0 0 1 0 14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M2 9h4l5-5q1-1 1 1v14q0 2-1 1l-5-5H2z"/><path d="m16 9 6 6m0-6-6 6"/></svg></button>
-   <input id="phone-volume" type="range" min="0" max="100" value="48" aria-label="iPhone 音量"><span class="level">48%</span>
+   <input id="phone-volume" type="range" min="0" max="100" value="37" aria-label="iPhone 音量"><span class="level">37%</span>
   </div>
 </div>
     <button class="ear card pad" type="button" data-node="left" aria-pressed="false">
   <img src="images/left.png" alt="" draggable="false">
-  <span class="eartext"><strong>左耳</strong><small>风铃</small></span></button><button class="ear card pad" type="button" data-node="right" aria-pressed="false">
+  <span class="eartext"><strong>左耳</strong><small>摄影课</small></span></button><button class="ear card pad" type="button" data-node="right" aria-pressed="false">
   <img src="images/right.png" alt="" draggable="false">
-  <span class="eartext"><strong>右耳</strong><small>海浪</small></span></button>
+  <span class="eartext"><strong>右耳</strong><small>短视频</small></span></button>
   </div>
-  <div class="lesson"><span id="hint" role="status">先听左耳，4 秒后自动分开</span>
+  <div class="lesson"><span id="hint" role="status">左耳听老师，右耳听朋友</span>
    <button id="quickCompare" type="button" hidden></button><button id="restore" type="button" hidden>恢复推荐接法</button>
    <button type="button" id="replay" hidden title="同一段人声，混播 3 秒，再分耳 3 秒">同句对比</button>
    <a id="afterGet" href="#download" hidden>下载 Mac 版</a>
@@ -98,61 +100,63 @@
  </section>
 </section>
 <section id="why" class="bound why">
- <div><h2>已经能一起放，<br>为什么还要分耳？</h2>
- <p>如果听歌时只想顺便听个提示，普通混播就够了。需要区分「哪边传来什么」时，再试试 DuoEar。</p>
- <a class="guide" href="#matches" id="compareLink"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>试听两场比赛，先听混播</a>
- <small>先听双耳都有的运球声，再点 DuoEar，注意左耳。</small><a id="dailyLink" class="guide" href="#daily">先听日常人声 →</a> <a id="voiceLink" class="guide" href="#commentary">换成双场解说试听</a><small>原创合成人声 · 仅作位置对比</small></div>
- <dl>
-  <div><dt>同一副耳机，两个应用同时放</dt>
-  <dd>Mac 可以让多个应用同时出声。两场比赛的解说混在双耳里，调低副场的音量，也没法单靠音量把它挪到右耳。</dd></div>
-  <div><dt>戴一只耳机，电脑开外放</dt>
-  <dd>一个人在家，这样也行。在办公室、图书馆或高铁上，旁人也能听到电脑的声音，你还得腾出一只耳朵听外放。</dd></div>
-  <div><dt>用 DuoEar，给每一路选位置</dt>
-  <dd>主场照常听双耳，副场调小只接右耳。也能一边一个应用，或把 USB 接入的 iPhone 分到一侧。两路都进耳机，无需开外放。</dd></div>
- </dl>
+ <div><h2>两路声音，各有自己的位置。</h2>
+ <p>两场比赛用同一副耳机听。主场保留双耳，副场调低，只送到右耳。两路音量分别可调。</p>
+ <a class="guide" href="#matches" id="compareLink">查看两场比赛的接法 →</a>
+ <small>网页用本地合成人声或音效模拟声道位置。实际设备的兼容性和延迟需另行验证。</small></div>
+ <div class="routing-compare" role="group" aria-label="比赛声道对比">
+  <div><h3>普通混播</h3><dl><div><dt>左耳</dt><dd><span class="source-main">主场</span><span class="source-second">副场</span></dd></div><div><dt>右耳</dt><dd><span class="source-main">主场</span><span class="source-second">副场</span></dd></div></dl></div>
+  <div><h3>DuoEar 分耳</h3><dl><div><dt>左耳</dt><dd><span class="source-main">主场</span></dd></div><div><dt>右耳</dt><dd><span class="source-main">主场</span><span class="source-second">副场</span></dd></div></dl></div>
+ </div>
 </section>
 <section class="bound scenes" id="scenes">
  <h2>你想同时听什么？</h2>
- <div class="tabs" role="group" aria-label="场景"><button type="button" id="case0" aria-controls="story0" aria-pressed="true">直播课和视频</button><button type="button" id="case2" aria-controls="story2" aria-pressed="false">两场比赛</button><button type="button" id="case3" aria-controls="story3" aria-pressed="false">两人一副耳机</button><button type="button" id="case1" aria-controls="story1" aria-pressed="false">游戏和直播</button><button type="button" id="case4" aria-controls="story4" aria-pressed="false">专心工作</button><button type="button" id="case5" aria-controls="story5" aria-pressed="false">电影和留言</button></div>
+ <div class="tabs" role="group" aria-label="场景"><button type="button" id="case2" aria-controls="story2" aria-pressed="false">两场比赛</button><button type="button" id="case3" aria-controls="story3" aria-pressed="false">两人一副耳机</button><button type="button" id="case1" aria-controls="story1" aria-pressed="false">游戏与直播</button><button type="button" id="case0" aria-controls="story0" aria-pressed="true">网课与视频</button><button type="button" id="case5" aria-controls="story5" aria-pressed="false">电影与留言</button><button type="button" id="case4" aria-controls="story4" aria-pressed="false">专心工作</button></div>
  <article id="story0" class="story" aria-labelledby="title0">
  <div><h3 id="title0">十秒的视频，耳机要切两次？</h3><p>你在图书馆用 Mac 听直播课，群里发来一段视频。外放怕打扰别人，切到手机再切回来，老师已经翻页了。</p><p>课前用数据线把 iPhone 接到 Mac，启用 USB 音频，按「左右分开」接好。上课时点开视频，只调低手机那一路就行。</p></div>
- <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>Mac 直播课</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>iPhone 视频</b></span></div></div><a href="#daily" data-preset="7"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>12 秒听网课与视频</a><small>合成示例人声 · 请调低音量</small></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>Mac 直播课</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>iPhone 视频</b></span></div></div><a href="#daily" data-preset="7"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>播放 12 秒对比</a><small>网页试听 · 合成人声</small></div>
 </article><article id="story1" class="story" aria-labelledby="title1">
  <div><h3 id="title1">想听直播，又不想把游戏声挤到一边。</h3><p>手机游戏里，脚步声从左边还是右边传来很重要。可 Mac 上正在播你关注的比赛，两边声音混在一起，解说又太响。</p><p>iPhone 连到双耳，Mac 解说只接左耳，单独调小。USB 和蓝牙传输都有延迟，建议先试休闲游戏。</p></div>
- <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>游戏 + 解说</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>游戏</b></span></div></div><a href="#gaming" data-preset="2"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>试听 · 欢呼 · 脚步</a><small>戴好耳机，调低音量。仅播放模拟音效。</small></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>游戏 + 解说</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>游戏</b></span></div></div><a href="#gaming" data-preset="2"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>播放 12 秒对比</a><small>网页试听 · 模拟音效</small></div>
 </article><article id="story2" class="story" aria-labelledby="title2">
  <div><h3 id="title2">刚把另一场静音，比分就变了。</h3><p>两场比赛同时开球。想专心看一场，又不想每隔半分钟去另一个窗口看比分。</p><p>把主看的比赛接到双耳，另一场轻轻放在右耳，听到动静再切画面。请用两个能分别选中的 Mac 应用，同一浏览器的标签页无法分开。</p></div>
- <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>第一场</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>第一场 + 第二场</b></span></div></div><a href="#auto" data-preset="6"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>12 秒听双场解说</a><small>合成示例人声 · 请调低音量</small></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>第一场</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>第一场 + 第二场</b></span></div></div><a href="#auto" data-preset="6"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>播放 12 秒对比</a><small>网页试听 · 合成人声</small></div>
 </article><article id="story3" class="story" aria-labelledby="title3">
  <div><h3 id="title3">只带了一副耳机，两个人听谁的？</h3><p>你想看完电脑里的电影，同行的人想听你手机上的播客。都不舍得放弃最后十分钟。</p><p>一人戴一只，电影和播客分别调音量。接到单耳时，DuoEar 会合并这一路的左右声道。分享前先暂停其他音源，部分应用可能直接出声。</p></div>
- <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>你的电影</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>同行人的播客</b></span></div></div><a href="#sharing" data-preset="4"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>试听 · 列车 · 炉火</a><small>戴好耳机，调低音量。仅播放模拟音效。</small></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>你的电影</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>同行人的播客</b></span></div></div><a href="#sharing" data-preset="4"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>播放 12 秒对比</a><small>网页试听 · 模拟音效</small></div>
 </article><article id="story4" class="story" aria-labelledby="title4">
  <div><h3 id="title4">想关掉消息声，又怕错过回复。</h3><p>写报告时，你把雨声铺在双耳。偏偏还有人要发来最后一个数字，不想盯着聊天窗口等。</p><p>背景声照常听，聊天应用调低后只接右耳。需要能被单独选中的两个 Mac 应用，系统提示音不一定由聊天应用播放。</p></div>
- <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>雨声</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>雨声 + 消息</b></span></div></div><a href="#focus" data-preset="5"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>试听 · 雨声 · 轻敲</a><small>戴好耳机，调低音量。仅播放模拟音效。</small></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>雨声</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>雨声 + 消息</b></span></div></div><a href="#focus" data-preset="5"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>播放 12 秒对比</a><small>网页试听 · 模拟音效</small></div>
 </article>
 <article id="story5" class="story" hidden aria-labelledby="title5">
  <div><h3 id="title5">电影刚到关键处，朋友发来一条语音。</h3><p>不想按暂停，也不想让车厢里的人听见留言。提前把手机用 USB 接到 Mac，电影接左耳，留言接右耳。</p><p>仅演示媒体播放。留言需能通过 USB 输出，具体取决于应用。实时通话不在此场景内。</p></div>
- <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>电影旁白</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>朋友的留言</b></span></div></div><a href="#message" data-preset="8"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>12 秒听电影与留言</a><small>合成示例人声 · 请调低音量</small></div>
+ <div class="recipe"><div><div><img alt="" src="images/left.png" width="62" height="58"><span><small>左耳</small><b>电影旁白</b></span></div><div><img alt="" src="images/right.png" width="62" height="58"><span><small>右耳</small><b>朋友的留言</b></span></div></div><a href="#message" data-preset="8"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg>播放 12 秒对比</a><small>网页试听 · 合成人声</small></div>
 </article>
 </section>
 <section class="wash" id="start"><div class="bound setup">
  <div><h2 id="guideTitle">第一次接线</h2><ol id="guideSteps"><li><h3>先把耳机连到 Mac</h3><p>暂停私密内容，在 Mac 上选择立体声蓝牙耳机，调低音量。耳机只需和 Mac 配对。</p></li><li><h3>让两个音源出声</h3><p>用数据线接入已信任的 iPhone，在「音频 MIDI 设置」启用音频。只听两个 Mac 应用时，切到「完整」模式，先让它们出声，再选主应用和「添加应用」。</p></li><li><h3>拖线，确认，再播放</h3><p>从卡片内侧拖线，左边接一路、右边接另一路。核对「将采集」，点「开始」或「开始播放」。暂停左路的播放器，右耳应该还能听见。</p></li></ol>
  <a class="guide guideGet" href="#download">适配与下载 →</a><a class="guide" href="https://github.com/XilaiWang/DuoEar/blob/main/docs/USAGE.md">完整图文指南<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
- <figure><svg id="guideMap" viewBox="0 0 520 292" role="img" text-anchor="middle" fill="currentColor" hidden></svg><img id="guideimg" src="images/mac-phone.png" alt="DuoEar 应用内的音源卡、左右耳和连线" loading="lazy">
- <figcaption><span>上图为推荐接法。动图另示基础接线操作。</span><button id="motion" hidden type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5" fill="currentColor" stroke="none"/></svg><span>基础操作演示 · 8 秒</span></button></figcaption></figure>
+ <figure><svg id="guideMap" viewBox="0 0 520 292" role="img" text-anchor="middle" fill="currentColor" hidden></svg><img id="guideimg" hidden alt="DuoEar 应用内的音源卡、左右耳和连线" loading="lazy">
+ <figcaption><span>推荐接法图 · 可切换到模拟操作演示</span><button id="motion" hidden type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.1 1.2-1.8 2.2-1.2l12 7.5c1 .6 1 2 0 2.6l-12 7.5c-1 .6-2.2-.1-2.2-1.2z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5" fill="currentColor" stroke="none"/></svg><span>基础操作演示 · 8 秒</span></button></figcaption></figure>
+ <figure class="app-window"><img id="appScreenshot" src="images/mac-phone.png" width="1456" height="1314" alt="DuoEar 完整模式窗口，显示音源、连线、采集和输出控制" loading="lazy"><figcaption>Mac 应用完整模式截图 · 设备和状态为示例数据。动图模拟基础接线操作。</figcaption></figure>
 </div></section>
 <section id="download" class="bound download">
  <div id="compat"><p class="contextSetup"><a href="#start"><span id="downloadScene">网课与视频</span> · 查看接法 →</a></p><h2>你的设备能用吗？</h2>
- <ul class="checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m5 12 4 4L19 6"/></svg><span><b>两个应用</b>　无需手机。同一浏览器的两个标签页无法分开。</span></li>
+ <a class="guide package-jump" href="#package">查看版本与下载 ↓</a>
+ <ul class="checklist">
  <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></svg><span><b>Mac</b>　Apple 芯片（M1 起或 A18 Pro）和 macOS 26.0 或更高版本。不支持 Intel。</span></li>
  <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></svg><span><b>耳机</b>　立体声蓝牙耳机，不限 AirPods。网页可用有线耳机试听，Mac 版暂不支持有线耳机分流。</span></li>
- <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></svg><span><b>iPhone 可选</b>　手机播放声需持续用 USB 数据线接入，在「音频 MIDI 设置」能启用双声道输入。手机无需安装应用。</span></li>
  </ul>
+ <div class="setup-paths">
+  <div><h3>两个 Mac 应用</h3><p>选两个独立应用，无需手机。同一浏览器的两个标签页不能分开。</p></div>
+  <div><h3>Mac + 一部 iPhone</h3><p>全程连接 USB 数据线，在「音频 MIDI 设置」启用双声道输入。手机无需装 App。</p></div>
+  <div class="risk"><h3>两部 iPhone · 实验功能</h3><p>可能断音。两部手机都须通过 USB 接入。</p>
+   <details><summary>查看双机短测记录</summary><p>两轮双机短测均出现左路缓冲不足。未完成两小时耐久测试。</p></details></div>
+ </div>
  <details><summary>查看机型、限制与实测环境</summary><div class="answer"><ul><li><strong>Mac 电脑</strong>　MacBook Air / Pro 和 Mac mini（M1 起）、iMac（2021 起）、Mac Studio（2022 起）、Mac Pro（2023 款）、MacBook Neo（A18 Pro）等机型需同时符合上面的芯片和系统要求。只看机型名或年份不够。</li><li><strong>蓝牙分耳</strong>　在 Mac「声音」里选已连接的立体声蓝牙耳机。耳机须提供两个输出声道。通话切换至单声道时不能分耳。无需左右耳单独配对。</li><li><strong>内建扬声器</strong>　仅限能提供双声道的 Mac 内建扬声器。分流需手动确认并关闭严格防外放，声音会公开播放。此版不支持向有线耳机、USB 声卡、HDMI 或 AirPlay 分流。</li><li><strong>接入 iPhone（可选）</strong>　用能传数据的线连接、解锁并信任 Mac。打开「音频 MIDI 设置」，启用 iPhone 后须能看到 2 个输入声道。仅充电线或只连蓝牙不行。没有逐款 iPhone 或 iOS 版本保证。</li><li><strong>手机端限制</strong>　只接收 iPhone 播放声，不提供 Android、iPad 输入，不将耳机麦克风回传给手机，不保证手机通话走 USB。</li></ul>
 <p><a href="https://support.apple.com/zh-cn/116943">如何识别芯片</a> · <a href="https://support.apple.com/zh-cn/122867">核对 macOS 26 机型</a></p><p>本轮设备为 MacBook Air（M3，macOS 26.6）和 AirPods Pro。其他机型未逐款验证。只用两个 Mac 应用，无需手机。</p></div></details></div>
- <div class="get"><h2>DuoEar <span>0.23.3 Beta</span></h2>
- <p>构建 46 · 已签名并通过 Apple 公证 · 免费供个人及单位内部使用。</p>
- <p class="risk"><strong>两台 iPhone 同时输入</strong><br>双手机实验功能可能断音。两轮双机短测均出现左路缓冲不足，未做两小时耐久测试。</p>
+ <div class="get" id="package"><h2>DuoEar <span>0.23.3 Beta</span></h2>
+ <p class="build">构建 46 · 已签名并通过 Apple 公证 · 免费供个人及单位内部使用。</p>
  <button class="copy cta" type="button" hidden>复制 Mac 下载链接</button>
  <button type="button" class="guide" id="sendMac" hidden><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 11H4v10h16V11h-3"/></svg>分享 Mac 下载页</button>
  <a class="cta zip" href="https://github.com/XilaiWang/DuoEar/releases/download/v0.23.3-beta.1/DuoEar-0.23.3-macOS-arm64.zip"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Mac 测试版 · 1.6 MB</a>
@@ -163,7 +167,9 @@
 <section class="bound faq"><h2>常见问题</h2><div><details><summary>普通播放模拟了什么？</summary><div class="answer">普通播放只模拟声音在双耳里的位置，不代表蓝牙耳机能直接同时接收两台设备。用同一组示例音、同一播放进度和音量，模拟两路都进双耳，或每次只听一路。DuoEar 可以把某一路单独移到左耳或右耳。两边都选混音时听起来相同。网页不会切换蓝牙连接，不能据此判断真实设备的延迟、通话支持或兼容性。</div></details>
 <details><summary>网页试听会读取手机或电脑声音吗？</summary><div class="answer">不会。网页仅在点击播放后用本地合成音效演示，不录音、不识别设备，也不会更改系统设置。每段最多播放一分钟，切到后台即停止。请关闭单声道音频，检查左右平衡。用键盘时，按 Tab 选择卡片，依次按回车选音源和耳机。Esc 停止。</div></details>
 <details><summary>必须用 AirPods 吗？手机要装软件吗？</summary><div class="answer">耳机须在 Mac 上提供两个蓝牙输出声道。本轮测试使用 AirPods Pro，其他型号未逐一验证。iPhone 无需安装应用，播放时需通过 USB 数据线持续接入。仅分配 Mac 应用时无需手机。</div></details>
-<details><summary>两只耳机要分别配对吗？</summary><div class="answer">整副耳机只连接 Mac。DuoEar 在 Mac 上组合左右声道。iPhone 的播放声通过 USB 数据线传到 Mac，无需让耳机同时连接两台设备。</div></details><details><summary>可以分开浏览器标签页或手机通话吗？</summary><div class="answer">同一个应用的标签页不能单独分开，建议用两个不同的应用。Safari 需要随 Mac 总音源处理。手机通话可能由通话应用自行选择输出，不能保证走 USB。</div></details><details><summary>为什么要授予音频权限？</summary><div class="answer">Mac 播放声需要系统音频录制权限。macOS 把有线手机当作音频输入，读取手机播放声时需要麦克风权限。DuoEar 在本机处理，不保存录音，不上传音频。</div></details><details><summary>剪线或关窗后还在采集吗？</summary><div class="answer">剪线和静音只改变你听到的声音。关窗时如果选择在菜单栏运行，采集会继续。先暂停原播放器，再点「停止采集」或「停止采集与分流」。严格防外放会让内建扬声器在退出后仍保持静音，不覆盖外接音箱。</div></details><details><summary>如何安装与校验？</summary><div class="answer">在访达中解压 ZIP，把 DuoEar 拖到「应用程序」再打开。升级前先退出并备份旧版。可在终端进入下载目录，运行下列命令核对文件。若校验不符或系统无法验证，请停止安装。<code>shasum -a 256 DuoEar-0.23.3-macOS-arm64.zip</code><code>0143d8a57c0a8f32396f90f6ed790cc374de029f5428063d8d160955160841b1</code><a href="https://github.com/XilaiWang/DuoEar/releases/download/v0.23.3-beta.1/SHA256SUMS">SHA256SUMS</a></div></details></div></section>
+<details><summary>两只耳机要分别配对吗？</summary><div class="answer">整副耳机只连接 Mac。DuoEar 在 Mac 上组合左右声道。iPhone 的播放声通过 USB 数据线传到 Mac，无需让耳机同时连接两台设备。</div></details><details><summary>可以分开浏览器标签页或手机通话吗？</summary><div class="answer">同一个应用的标签页不能单独分开，建议用两个不同的应用。Safari 需要随 Mac 总音源处理。手机通话可能由通话应用自行选择输出，不能保证走 USB。</div></details><details><summary>为什么要授予音频权限？</summary><div class="answer">Mac 播放声需要系统音频录制权限。macOS 把有线手机当作音频输入，读取手机播放声时需要麦克风权限。DuoEar 在本机处理，不保存录音，不上传音频。</div></details><details><summary>剪线或关窗后还在采集吗？</summary><div class="answer">剪线和静音只改变你听到的声音。关窗时如果选择在菜单栏运行，采集会继续。先暂停原播放器，再点「停止采集」或「停止采集与分流」。严格防外放会让内建扬声器在退出后仍保持静音，不覆盖外接音箱。</div></details><details><summary>手机能无线传声吗？</summary><div class="answer">iPhone 播放声通过 USB 数据线传给 Mac，播放时保持连接。蓝牙耳机只与 Mac 配对；这条接入路径用于支持 USB 输出的媒体播放。</div></details>
+<details><summary>怎么减少意外外放？</summary><div class="answer">先暂停私密内容，确认耳机和输出，再开始。在严格防外放模式下，DuoEar 使用已绑定的耳机并静音 Mac 的内建扬声器。外接音箱、显示器、手机和应用自选输出路径不在保护范围内。停止采集后，原应用可能恢复直接播放；退出 DuoEar 不会解除内建扬声器静音。</div></details>
+<details><summary>如何安装与校验？</summary><div class="answer">在访达中解压 ZIP，把 DuoEar 拖到「应用程序」再打开。升级前先退出并备份旧版。可在终端进入下载目录，运行下列命令核对文件。若校验不符或系统无法验证，请停止安装。<code>shasum -a 256 DuoEar-0.23.3-macOS-arm64.zip</code><code>0143d8a57c0a8f32396f90f6ed790cc374de029f5428063d8d160955160841b1</code><a href="https://github.com/XilaiWang/DuoEar/releases/download/v0.23.3-beta.1/SHA256SUMS">SHA256SUMS</a></div></details></div></section>
 <aside id="dock" hidden aria-label="试听控制"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/></svg><a href="#listen" id="dockName"></a><button id="dockStop" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5" fill="currentColor" stroke="none"/></svg>停止试听</button></aside>
 <dialog id="soundDialog" aria-labelledby="soundTitle">
  <div class="check-head"><h2 id="soundTitle">听听左右声道</h2>
